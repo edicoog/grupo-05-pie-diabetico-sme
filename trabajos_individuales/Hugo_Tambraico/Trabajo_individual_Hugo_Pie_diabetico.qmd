@@ -1,24 +1,6 @@
 ---
 title: "Trabajo individual: urea y grupo clínico en pie diabético"
 author: "Tambraico Castro Hugo"
-lang: es
-format:
-  html:
-    toc: true
-    toc-title: "Contenido"
-    theme: default
-    mainfont: Arial
-    embed-resources: true
-    code-fold: true
-    code-summary: "Ver código en R"
-    code-tools: true
-    fig-width: 8
-    fig-height: 4.8
-execute:
-  echo: true
-  warning: true
-  message: false
-  error: false
 ---
 
 **Curso:** Sistematización y métodos estadísticos  
