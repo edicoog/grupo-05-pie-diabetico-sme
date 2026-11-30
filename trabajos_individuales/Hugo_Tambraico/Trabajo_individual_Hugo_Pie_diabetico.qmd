@@ -1,0 +1,147 @@
+---
+title: "Trabajo individual: urea y grupo clínico en pie diabético"
+author: "Tambraico Castro Hugo"
+lang: es
+format:
+  html:
+    toc: true
+    toc-title: "Contenido"
+    theme: default
+    mainfont: Arial
+    embed-resources: true
+    code-fold: true
+    code-summary: "Ver código en R"
+    code-tools: true
+    fig-width: 8
+    fig-height: 4.8
+execute:
+  echo: true
+  warning: true
+  message: false
+  error: false
+---
+
+**Curso:** Sistematización y métodos estadísticos  
+**Docente:** Dr. Castro López, Segundo Vicente  
+**Sección:** Sábado
+
+## 1. Pregunta y objetivo
+
+¿La distribución de la urea difiere entre los registros clasificados como caso y control?
+
+El objetivo es describir la urea en ambos grupos y comparar sus distribuciones con la prueba de rangos de Wilcoxon para dos muestras independientes. Se utiliza la base asignada al grupo 05, complicaciones_pie_diab.csv. Este análisis complementa el trabajo grupal: plantea una pregunta individual sobre una variable clínica y no modifica la base original.
+
+## 2. Importación y revisión de los datos
+
+```{r}
+#| label: preparacion
+if (!requireNamespace("ggplot2", quietly = TRUE) ||
+    !requireNamespace("knitr", quietly = TRUE)) {
+  stop("Instala ggplot2 y knitr con 00_instalar_paquetes.R antes de renderizar.")
+}
+library(ggplot2)
+library(knitr)
+numero <- function(x, digitos = 2) {
+  formatC(x, format = "f", digits = digitos, decimal.mark = ",")
+}
+p_formato <- function(x) if (x < 0.001) "< 0,001" else numero(x, 4)
+theme_set(theme_minimal(base_size = 12))
+```
+
+```{r}
+#| label: importar-datos
+archivo <- c(
+  file.path("data", "complicaciones_pie_diab.csv"),
+  file.path("..", "..", "data", "complicaciones_pie_diab.csv"),
+  file.path("..", "data", "complicaciones_pie_diab.csv")
+)
+archivo <- archivo[file.exists(archivo)]
+if (!length(archivo)) {
+  stop("No se encontró data/complicaciones_pie_diab.csv. Abre el proyecto del grupo.")
+}
+base <- read.csv(archivo[1], fileEncoding = "UTF-8", check.names = FALSE,
+                 na.strings = c("", "NA"), stringsAsFactors = FALSE)
+stopifnot(all(c("urea", "grupo") %in% names(base)))
+stopifnot(is.numeric(base$urea),
+          all(na.omit(base$grupo) %in% c("caso", "control")))
+datos <- base[!is.na(base$urea) & !is.na(base$grupo), c("urea", "grupo")]
+datos$grupo <- factor(datos$grupo, levels = c("control", "caso"))
+resumen <- do.call(rbind, lapply(levels(datos$grupo), function(g) {
+  x <- datos$urea[datos$grupo == g]
+  data.frame(
+    Grupo = g, n = length(x), Media = mean(x), DE = sd(x),
+    Q1 = unname(quantile(x, 0.25)), Mediana = median(x),
+    Q3 = unname(quantile(x, 0.75)), Mínimo = min(x), Máximo = max(x)
+  )
+}))
+kable(data.frame(
+  Revisión = c("Registros originales", "Casos", "Controles",
+               "Ureas observadas", "Ureas faltantes"),
+  Cantidad = c(nrow(base), sum(base$grupo == "caso", na.rm = TRUE),
+               sum(base$grupo == "control", na.rm = TRUE),
+               sum(!is.na(base$urea)), sum(is.na(base$urea)))
+), caption = "Cuadro 1. Revisión de la base y disponibilidad de urea")
+kable(resumen, digits = 2, row.names = FALSE,
+      caption = "Cuadro 2. Resumen de urea por grupo, en las unidades registradas")
+```
+
+La base tiene `r nrow(base)` registros: `r sum(base$grupo == "caso", na.rm = TRUE)` casos y `r sum(base$grupo == "control", na.rm = TRUE)` controles. Hay `r sum(is.na(base$urea))` valores faltantes de urea; el análisis utiliza `r nrow(datos)` registros con urea y grupo disponibles. No se reemplazan los valores faltantes por cero ni se imputan para esta comparación.
+
+El archivo no especifica la unidad de medida de urea; por eso, los resultados se expresan en las unidades tal como aparecen y no se les asigna una unidad clínica supuesta.
+
+## 3. Hipótesis y procedimiento
+
+La variable urea es cuantitativa y el grupo tiene dos categorías independientes. Se plantean:
+
+- **H₀:** la distribución de urea es igual en los registros caso y control.
+- **H₁:** las distribuciones de urea difieren entre ambos grupos.
+
+Se utiliza la prueba de rangos de Wilcoxon para dos muestras (Mann–Whitney), bilateral, con significación de 0,05. Se calcula con la aproximación asintótica y corrección de continuidad. Esta prueba contrasta la distribución de rangos; solo puede interpretarse como diferencia de medianas si las formas y dispersiones de las distribuciones son comparables. Se muestran mediana y rango intercuartílico porque los valores extremos hacen que la media sea sensible a asimetrías.
+
+```{r}
+#| label: grafico-urea
+#| fig-cap: "Distribución observada de urea por grupo. Los puntos representan los registros; el recuadro muestra mediana y rango intercuartílico."
+ggplot(datos, aes(x = grupo, y = urea, color = grupo)) +
+  geom_boxplot(width = 0.48, outlier.shape = NA, show.legend = FALSE) +
+  geom_jitter(width = 0.12, height = 0, alpha = 0.45,
+              size = 1.7, show.legend = FALSE) +
+  scale_color_manual(values = c(control = "#26738E", caso = "#B65D37")) +
+  labs(x = "Grupo registrado", y = "Urea (unidad no indicada en el archivo)") +
+  theme(panel.grid.minor = element_blank())
+```
+
+```{r}
+#| label: prueba-wilcoxon
+prueba <- wilcox.test(urea ~ grupo, data = datos, alternative = "two.sided",
+                      exact = FALSE, conf.int = TRUE, conf.level = 0.95)
+estimacion <- unname(prueba$estimate)
+ic <- unname(prueba$conf.int)
+tabla_prueba <- data.frame(
+  Prueba = "Wilcoxon de dos muestras",
+  Estadístico_W = unname(prueba$statistic),
+  Diferencia_Hodges_Lehmann_control_menos_caso = estimacion,
+  IC_95_inferior = ic[1], IC_95_superior = ic[2],
+  Valor_p = prueba$p.value
+)
+kable(tabla_prueba, digits = 4, row.names = FALSE,
+      caption = "Cuadro 3. Contraste de las distribuciones de urea")
+```
+
+## 4. Resultado e interpretación
+
+La mediana observada fue `r numero(resumen$Mediana[resumen$Grupo == "control"])` en controles y `r numero(resumen$Mediana[resumen$Grupo == "caso"])` en casos. El contraste dio **W = `r numero(unname(prueba$statistic), 1)`** y **p = `r p_formato(prueba$p.value)`**.
+
+Como `r if (prueba$p.value < 0.05) "el valor p es menor que 0,05, se rechaza H₀: se encontró evidencia de una diferencia en las distribuciones observadas" else "el valor p es mayor o igual que 0,05, no se rechaza H₀: la muestra no aporta evidencia suficiente de una diferencia en las distribuciones observadas"`. No rechazar H₀ no demuestra que las distribuciones sean idénticas.
+
+La estimación de Hodges–Lehmann de la diferencia de localización (control menos caso) es `r numero(estimacion)` (IC del 95 %: `r numero(ic[1])` a `r numero(ic[2])`). La mediana y el rango intercuartílico son muy parecidos en esta muestra. La prueba evalúa rangos y no una diferencia de medias.
+
+## 5. Conclusión y límites
+
+Con los registros disponibles, no se detectó una diferencia estadísticamente significativa en la distribución de urea entre casos y controles (Wilcoxon bilateral, p = `r p_formato(prueba$p.value)`). El resultado describe esta base y no confirma equivalencia entre grupos.
+
+La base contiene el mismo número inicial de casos y controles; por tanto, sus proporciones no estiman prevalencia poblacional. La comparación es observacional, no establece causalidad y no se ajusta por edad, sexo ni otras variables. Además, hay tres valores de urea faltantes en controles y la unidad no está documentada. Estas limitaciones deben acompañar la interpretación.
+
+## 6. Referencias
+
+- Base proporcionada al grupo 05: complicaciones_pie_diab.csv, conservada sin modificaciones.
+- R Core Team. [Documentación de wilcox.test](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html), prueba de rangos de Wilcoxon.
