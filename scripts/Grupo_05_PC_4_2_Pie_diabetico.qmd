@@ -7,26 +7,6 @@ author:
   - "Tambraico Castro Hugo"
   - "Calderon Chancas Erika Milagros"
   - "Zurita Martinez Lexmy Giovana"
-lang: es
-format:
-  html:
-    toc: true
-    toc-depth: 2
-    toc-title: "Contenido"
-    theme: default
-    mainfont: Arial
-    embed-resources: true
-    html-math-method: mathml
-    code-fold: true
-    code-summary: "Ver código en R"
-    code-tools: true
-    fig-width: 9
-    fig-height: 5
-execute:
-  echo: true
-  warning: true
-  message: false
-  error: false
 ---
 
 **Curso:** SISTEMATIZACIÓN Y MÉTODOS ESTADÍSTICOS  
