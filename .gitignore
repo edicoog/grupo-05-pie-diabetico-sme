@@ -1,0 +1,13 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.quarto/
+_freeze/
+*_cache/
+*.log
+Thumbs.db
+.DS_Store
+
+/.quarto/
+**/*.quarto_ipynb

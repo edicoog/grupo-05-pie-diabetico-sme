@@ -1,0 +1,8 @@
+project:
+  type: default
+  output-dir: informes
+  execute-dir: project
+  render:
+    - scripts/*.qmd
+
+lang: es
