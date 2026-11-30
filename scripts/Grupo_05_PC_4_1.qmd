@@ -34,11 +34,9 @@ execute:
 
 ## 1. Objetivo y base del grupo
 
-El objetivo es identificar conjuntos de registros con características numéricas similares en la base **complicaciones_pie_diab.csv**, asignada al grupo 05. Se aplica la secuencia de la clase del sábado 21 de noviembre de 2026: preparación, estandarización, distancias, agrupamiento jerárquico, k-means y visualización mediante componentes principales.
+El objetivo es identificar conjuntos de registros con características numéricas similares en la base complicaciones_pie_diab.csv, asignada al grupo 05. Se realizan la preparación y estandarización de los datos, el cálculo de distancias, el agrupamiento jerárquico, k-means y la visualización mediante componentes principales.
 
-En la grabación, aproximadamente en **00:41:09**, se indica revisar la base asignada y utilizarla cuando permita aplicar los procedimientos. En esta base se dispone de variables numéricas con las que es posible desarrollar el ejercicio.
-
-El agrupamiento es exploratorio y no supervisado. La columna original `grupo`, con categorías caso y control, **no interviene en la formación de los clústeres**. Los clústeres no reemplazan esas categorías ni constituyen diagnósticos. La selección de casos y controles tampoco permite interpretar sus proporciones como prevalencia poblacional.
+El agrupamiento es exploratorio y no supervisado. La columna original `grupo`, con categorías caso y control, no interviene en la formación de los clústeres. Los clústeres no reemplazan esas categorías ni constituyen diagnósticos. La selección de casos y controles tampoco permite interpretar sus proporciones como prevalencia poblacional.
 
 ## 2. Importación y revisión de los datos
 
@@ -97,11 +95,11 @@ La base contiene `r nrow(pie)` registros y `r ncol(pie)` columnas. La columna `i
 
 ### 2.1. Selección de las variables numéricas
 
-Se utilizan **edad, presión arterial diastólica, número registrado de comorbilidades y urea**. El número de comorbilidades es un conteo, no un código de categorías.
+Se utilizan edad, presión arterial diastólica, número registrado de comorbilidades y urea. El número de comorbilidades es un conteo, no un código de categorías.
 
 Se omiten del agrupamiento las categorías clínicas, las complicaciones y el grupo caso/control. También se omiten variables que requieren una revisión adicional de calidad: por ejemplo, existe una presión sistólica de 15 junto a una diastólica de 66, y un IMC de 3. No se sustituyen esos valores por cifras supuestas ni se eliminan sus filas por ese motivo; simplemente esas variables no forman parte de la matriz elegida.
 
-Hay una limitación adicional: en ocho registros aparece `comorbilidades = "No"` junto con un conteo positivo. Se conserva `num_comorbilidades` tal como fue registrado, sin reconstruirlo a partir de otras columnas. Por ello, su interpretación se refiere al **conteo registrado** y los resultados son provisionales respecto a la calidad de esa medición.
+Hay una limitación adicional: en ocho registros aparece `comorbilidades = "No"` junto con un conteo positivo. Se conserva `num_comorbilidades` tal como fue registrado, sin reconstruirlo a partir de otras columnas. Por ello, su interpretación se refiere al conteo registrado y los resultados son provisionales respecto a la calidad de esa medición.
 
 ```{r}
 #| label: seleccion-y-faltantes
@@ -130,7 +128,7 @@ flujo <- data.frame(
 kable(flujo, caption = "Selección de la muestra analítica")
 ```
 
-**Interpretación.** Se analizan **`r nrow(analisis)` de `r nrow(pie)` registros**. Se excluyen únicamente `r sum(!incluidos)` registros porque no tienen urea registrada. No se reemplazan faltantes por cero. Ambos métodos utilizan exactamente las mismas filas y variables.
+Interpretación. Se analizan `r nrow(analisis)` de `r nrow(pie)` registros. Se excluyen únicamente `r sum(!incluidos)` registros porque no tienen urea registrada. No se reemplazan faltantes por cero. Ambos métodos utilizan exactamente las mismas filas y variables.
 
 La urea observada va de `r numero(min(analisis$urea))` a `r numero(max(analisis$urea))` en la escala del archivo. Se conserva ese rango sin recortar valores extremos. Como el CSV no documenta la unidad de urea, se presentan sus valores registrados sin asignarle una unidad no verificada.
 
@@ -173,9 +171,9 @@ Una distancia pequeña representa mayor similitud conjunta en las cuatro variabl
 
 ## 4. Elección del número de grupos
 
-Se calcula k-means con uno a ocho grupos y se obtiene la **WSS**, suma de cuadrados de las distancias de cada registro al centro de su grupo. El método del codo busca un punto después del cual añadir grupos reduce poco esa dispersión.
+Se calcula k-means con uno a ocho grupos y se obtiene la WSS, suma de cuadrados de las distancias de cada registro al centro de su grupo. El método del codo busca un punto después del cual añadir grupos reduce poco esa dispersión.
 
-Como apoyo se calcula la **silueta media**. Valores próximos a 1 indican mayor separación; próximos a 0 indican solapamiento; valores negativos corresponden a registros que, en promedio, están más cerca de otro grupo. No se calcula silueta para k = 1, por eso esa celda aparece como NA. [Documentación de `silhouette()`](https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/silhouette.html).
+Como apoyo se calcula la silueta media. Valores próximos a 1 indican mayor separación; próximos a 0 indican solapamiento; valores negativos corresponden a registros que, en promedio, están más cerca de otro grupo. No se calcula silueta para k = 1, por eso esa celda aparece como NA. [Documentación de `silhouette()`](https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/silhouette.html).
 
 ```{r}
 #| label: evaluar-k
@@ -204,7 +202,7 @@ ggplot(evaluacion, aes(k, WSS)) +
   labs(x = "Número de grupos (k)", y = "Suma de cuadrados interna (WSS)")
 ```
 
-**Decisión.** Se seleccionan **`r k_elegido` grupos**, porque esta solución tiene la mayor silueta media entre k = 2 y k = 8: `r numero(siluetas[k_elegido], 3)`. Sin embargo, la silueta de dos grupos es `r numero(siluetas[2], 3)`, muy cercana.
+Decisión. Se seleccionan `r k_elegido` grupos, porque esta solución tiene la mayor silueta media entre k = 2 y k = 8: `r numero(siluetas[k_elegido], 3)`. Sin embargo, la silueta de dos grupos es `r numero(siluetas[2], 3)`, muy cercana.
 
 La curva no muestra un codo inequívoco y la separación es débil. Por ello, cuatro grupos se considera una solución exploratoria para describir estos datos, no una demostración de que existan cuatro tipos clínicos naturales. Tampoco se copia automáticamente el número de grupos del ejemplo de clase.
 
@@ -236,7 +234,7 @@ tabla_ward$Porcentaje <- porcentaje(tabla_ward$Registros / nrow(analisis))
 kable(tabla_ward, caption = "Tamaños de los grupos jerárquicos")
 ```
 
-**Interpretación.** Ward produce grupos de `r paste(tabla_ward$Registros, collapse = ", ")` registros. Uno contiene un solo registro, con urea de 236 en la escala del archivo. Este resultado muestra la sensibilidad del método a una observación extrema. Se mantiene el valor registrado porque no existe una fuente que permita corregirlo; el grupo de una sola observación no debe tratarse como un perfil clínico consolidado.
+Interpretación. Ward produce grupos de `r paste(tabla_ward$Registros, collapse = ", ")` registros. Uno contiene un solo registro, con urea de 236 en la escala del archivo. Este resultado muestra la sensibilidad del método a una observación extrema. Se mantiene el valor registrado porque no existe una fuente que permita corregirlo; el grupo de una sola observación no debe tratarse como un perfil clínico consolidado.
 
 ## 6. Agrupamiento con k-means
 
@@ -262,7 +260,7 @@ kable(tabla_kmeans, digits = 2,
       caption = "Tamaño y dispersión interna de los grupos de k-means")
 ```
 
-K-means forma grupos de **`r paste(km_res$size, collapse = ", ")` registros**. Su WSS total es `r numero(km_res$tot.withinss)`. La razón entre suma de cuadrados entre grupos y suma de cuadrados total es `r porcentaje(km_res$betweenss / km_res$totss)`: resume la dispersión asociada a la separación entre centros, no la exactitud de una predicción clínica.
+K-means forma grupos de `r paste(km_res$size, collapse = ", ")` registros. Su WSS total es `r numero(km_res$tot.withinss)`. La razón entre suma de cuadrados entre grupos y suma de cuadrados total es `r porcentaje(km_res$betweenss / km_res$totss)`: resume la dispersión asociada a la separación entre centros, no la exactitud de una predicción clínica.
 
 Hay `r sum(sil[, "sil_width"] < 0)` registros con silueta negativa. Junto con la silueta media baja, esto indica solapamiento y limita la claridad de la clasificación.
 
@@ -294,10 +292,10 @@ kable(medias, digits = 2,
 
 En los centros estandarizados, un valor positivo está por encima de la media de la muestra y uno negativo por debajo. El segundo cuadro permite interpretar las diferencias en la escala registrada:
 
-- **Grupo 1:** reúne `r km_res$size[1]` registros. Tiene la mayor presión diastólica media (`r numero(medias[[variables[2]]][1])`), con edad media de `r numero(medias$edad[1])` años y urea media de `r numero(medias$urea[1])`.
-- **Grupo 2:** reúne `r km_res$size[2]` registros. Presenta menor edad media (`r numero(medias$edad[2])` años) y menor número medio registrado de comorbilidades (`r numero(medias$num_comorbilidades[2])`) que los otros grupos.
-- **Grupo 3:** reúne `r km_res$size[3]` registros. Tiene la mayor edad media (`r numero(medias$edad[3])` años) y un conteo medio registrado de comorbilidades de `r numero(medias$num_comorbilidades[3])`.
-- **Grupo 4:** reúne `r km_res$size[4]` registros. Destaca por su urea media de `r numero(medias$urea[4])`, mayor que la de los otros grupos. No es adecuado asignarle un diagnóstico o un nivel de riesgo solo por ese promedio.
+- Grupo 1: reúne `r km_res$size[1]` registros. Tiene la mayor presión diastólica media (`r numero(medias[[variables[2]]][1])`), con edad media de `r numero(medias$edad[1])` años y urea media de `r numero(medias$urea[1])`.
+- Grupo 2: reúne `r km_res$size[2]` registros. Presenta menor edad media (`r numero(medias$edad[2])` años) y menor número medio registrado de comorbilidades (`r numero(medias$num_comorbilidades[2])`) que los otros grupos.
+- Grupo 3: reúne `r km_res$size[3]` registros. Tiene la mayor edad media (`r numero(medias$edad[3])` años) y un conteo medio registrado de comorbilidades de `r numero(medias$num_comorbilidades[3])`.
+- Grupo 4: reúne `r km_res$size[4]` registros. Destaca por su urea media de `r numero(medias$urea[4])`, mayor que la de los otros grupos. No es adecuado asignarle un diagnóstico o un nivel de riesgo solo por ese promedio.
 
 Estas descripciones comparan medias. No todos los registros de un grupo tienen esos valores y las diferencias no implican causalidad. El conteo de comorbilidades debe leerse con la limitación de calidad señalada anteriormente.
 
@@ -329,7 +327,7 @@ tabla_pca <- data.frame(
 kable(tabla_pca, caption = "Variación representada en las primeras componentes")
 ```
 
-Se usa `center = FALSE` y `scale. = FALSE` porque la matriz ya fue centrada y estandarizada. CP1 representa `r porcentaje(varianza_pca[1])` y CP2 representa `r porcentaje(varianza_pca[2])`. Juntas conservan **`r porcentaje(sum(varianza_pca[1:2]))`** de la variación.
+Se usa `center = FALSE` y `scale. = FALSE` porque la matriz ya fue centrada y estandarizada. CP1 representa `r porcentaje(varianza_pca[1])` y CP2 representa `r porcentaje(varianza_pca[2])`. Juntas conservan `r porcentaje(sum(varianza_pca[1:2]))` de la variación.
 
 ```{r}
 #| label: grafico-pca
@@ -343,11 +341,11 @@ ggplot(vista, aes(CP1, CP2, color = Grupo, shape = Grupo)) +
        y = paste0("CP2 (", numero(100 * varianza_pca[2]), " %)"))
 ```
 
-**Lectura del gráfico.** Cada punto es un registro y su color indica el grupo. La cercanía describe posiciones similares en estas dos componentes. El plano omite `r porcentaje(1 - sum(varianza_pca[1:2]))` de la variación, por lo que no muestra todas las distancias utilizadas en los métodos. El solapamiento visible es compatible con la separación débil indicada por la silueta.
+Lectura del gráfico. Cada punto es un registro y su color indica el grupo. La cercanía describe posiciones similares en estas dos componentes. El plano omite `r porcentaje(1 - sum(varianza_pca[1:2]))` de la variación, por lo que no muestra todas las distancias utilizadas en los métodos. El solapamiento visible es compatible con la separación débil indicada por la silueta.
 
 ## 8. Conclusiones
 
-Se aplicaron los métodos de la clase a 259 registros de la base del grupo, utilizando edad, presión diastólica, número registrado de comorbilidades y urea. La selección evitó utilizar el identificador constante, las categorías caso/control, las complicaciones y otras variables con problemas de calidad pendientes de verificación.
+Se aplicaron los métodos de agrupamiento a 259 registros de la base del grupo, utilizando edad, presión diastólica, número registrado de comorbilidades y urea. La selección evitó utilizar el identificador constante, las categorías caso/control, las complicaciones y otras variables con problemas de calidad pendientes de verificación.
 
 La solución de cuatro grupos presentó la mayor silueta media entre las alternativas evaluadas, pero la ventaja frente a dos grupos fue pequeña y el codo no resultó inequívoco. K-means produjo grupos de 62, 80, 101 y 16 registros, con diferencias en edad, presión diastólica, conteo de comorbilidades y urea.
 
@@ -357,7 +355,7 @@ Los resultados describen patrones de esta muestra y de las variables elegidas. N
 
 ## 9. Fuentes
 
-- **complicaciones_pie_diab.csv**, base asignada al grupo 05 y conservada sin modificar valores.
-- [Grabación del sábado 21 de noviembre de 2026](https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2). Indicación sobre revisar y utilizar la base asignada: aproximadamente 00:41:09.
+- complicaciones_pie_diab.csv, base asignada al grupo 05 y conservada sin modificar valores.
+- [Grabación del sábado 21 de noviembre de 2026](https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2).
 - [Guía de la semana 13: métodos de agrupamiento](https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/13_ml_pca_kmeans.qmd).
 

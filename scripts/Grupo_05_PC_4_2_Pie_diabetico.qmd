@@ -32,11 +32,11 @@ execute:
 **Curso:** SISTEMATIZACIÓN Y MÉTODOS ESTADÍSTICOS  
 **Docente:** Dr. Castro López, Segundo Vicente
 
-## 1. Objetivo y actividad
+## 1. Objetivo
 
-Se documentan la **aplicación de imputación múltiple con MICE** y la **exploración de los datos imputados**, utilizando la base del grupo 05, `complicaciones_pie_diab.csv`. Se identifican los faltantes, se seleccionan métodos según el tipo de variable y se revisan las cadenas, distribuciones y valores completados. Como aplicación posterior, se combinan regresiones logísticas de pertenencia al grupo caso.
+Se documentan la aplicación de imputación múltiple con MICE y la exploración de los datos imputados, utilizando la base del grupo 05, `complicaciones_pie_diab.csv`. Se identifican los faltantes, se seleccionan métodos según el tipo de variable y se revisan las cadenas, distribuciones y valores completados. Como aplicación posterior, se combinan regresiones logísticas de pertenencia al grupo caso.
 
-La clase del sábado 28 de noviembre de 2026 identifica estos dos componentes como la PC 4.2 y permite usar la base asignada cuando es compatible. Aquí se utilizan **faltantes existentes en el archivo**, sin ocultar ni generar ausencias artificiales. La base original se conserva intacta.
+Se utilizan los faltantes existentes en el archivo. La base original se conserva sin modificaciones.
 
 ## 2. Importación, selección y faltantes
 
@@ -97,7 +97,7 @@ kable(data.frame(Situacion = c("Todos los registros", "Completos en las cinco va
       caption = "Información disponible por registro")
 ```
 
-La base tiene **`r nrow(base)` registros y `r ncol(base)` variables**: `r sum(base$grupo == "caso")` casos y `r sum(base$grupo == "control")` controles. En las cinco variables seleccionadas faltan **3 valores de urea y 4 de hipertensión**; no se superponen, por lo que quedan **255 registros completos y 7 incompletos**. Un NA no se interpreta como cero ni como ausencia de hipertensión.
+La base tiene `r nrow(base)` registros y `r ncol(base)` variables: `r sum(base$grupo == "caso")` casos y `r sum(base$grupo == "control")` controles. En las cinco variables seleccionadas faltan 3 valores de urea y 4 de hipertensión; no se superponen, por lo que quedan 255 registros completos y 7 incompletos. Un NA no se interpreta como cero ni como ausencia de hipertensión.
 
 La selección incluye variables disponibles en ambos grupos y evita imputar automáticamente ausencias ligadas al diseño. Las complicaciones como úlcera y el número de complicaciones carecen de registro en los 131 controles; esos vacíos no se tratan como pérdidas comunes a todos los registros. Tampoco se utiliza el identificador constante ni se incorpora la duración de úlcera como predictor general. El CSV completo se conserva sin cambios.
 
@@ -148,7 +148,7 @@ kable(data.frame(Variable = c("Edad: media (DE)", "Urea: media (DE)", "Sexo masc
 
 La desviación estándar describe dispersión; no es un intervalo de confianza. Los denominadores de los incompletos varían según la información observada. No se realizan pruebas para escoger el método de tratamiento de faltantes: con solo siete registros incompletos, la comparación es descriptiva.
 
-La imputación se plantea bajo **MAR**, es decir, después de considerar la información observada incluida en el modelo, la ausencia no depende adicionalmente del valor no observado. Esta hipótesis no se puede verificar solamente con el archivo. Un porcentaje bajo de faltantes no elimina la posibilidad de sesgo.
+La imputación se plantea bajo MAR, es decir, después de considerar la información observada incluida en el modelo, la ausencia no depende adicionalmente del valor no observado. Esta hipótesis no se puede verificar solamente con el archivo. Un porcentaje bajo de faltantes no elimina la posibilidad de sesgo.
 
 ## 3. Preparación y aplicación de MICE
 
@@ -172,9 +172,9 @@ kable(data.frame(Variable = names(datos),
       row.names = FALSE, caption = "Método según el tipo y la disponibilidad de la variable")
 ```
 
-**PMM** selecciona donantes observados con predicciones cercanas para imputar la urea transformada. **Logreg** utiliza un modelo logístico para imputar hipertensión, una variable binaria. Las variables completas participan como predictoras, pero no se reemplazan. El grupo se incorpora porque forma parte del modelo posterior. [Documentación de MICE](https://amices.org/mice/reference/mice.html), [PMM](https://amices.org/mice/reference/mice.impute.pmm.html).
+PMM selecciona donantes observados con predicciones cercanas para imputar la urea transformada. Logreg utiliza un modelo logístico para imputar hipertensión, una variable binaria. Las variables completas participan como predictoras, pero no se reemplazan. El grupo se incorpora porque forma parte del modelo posterior. [Documentación de MICE](https://amices.org/mice/reference/mice.html), [PMM](https://amices.org/mice/reference/mice.impute.pmm.html).
 
-Se utilizan **20 imputaciones, 20 iteraciones y semilla 3**, siguiendo la guía de la clase. Las imputaciones son versiones alternativas de los mismos 262 registros; no representan pacientes adicionales.
+Se utilizan 20 imputaciones, 20 iteraciones y semilla 3. Las imputaciones son versiones alternativas de los mismos 262 registros; no representan pacientes adicionales.
 
 ```{r}
 #| label: ejecutar-mice
@@ -198,7 +198,7 @@ kable(data.frame(Comprobacion = c("Conjuntos completados", "Registros por conjun
 if (n_eventos > 0) kable(imputados$loggedEvents)
 ```
 
-La ejecución registra **`r n_eventos` incidencias** y completa las siete celdas en cada versión. Conservar los datos observados y no registrar incidencias son controles de ejecución, no pruebas de que se hayan recuperado los valores verdaderos.
+La ejecución registra `r n_eventos` incidencias y completa las siete celdas en cada versión. Conservar los datos observados y no registrar incidencias son controles de ejecución, no pruebas de que se hayan recuperado los valores verdaderos.
 
 ## 4. Exploración de los datos imputados
 
@@ -273,7 +273,7 @@ Entre los cuatro valores imputados, la proporción de Sí cambia en pasos de 25 
 
 ## 5. Aplicación posterior: regresiones logísticas combinadas
 
-Se modela la pertenencia al **grupo caso**, usando control como referencia. Se incluyen edad, sexo, urea e hipertensión. Las proporciones 131/262 son parte de la composición caso/control y **no estiman prevalencia poblacional**. No se interpreta el modelo como riesgo absoluto.
+Se modela la pertenencia al grupo caso, usando control como referencia. Se incluyen edad, sexo, urea e hipertensión. Las proporciones 131/262 son parte de la composición caso/control y no estiman prevalencia poblacional. No se interpreta el modelo como riesgo absoluto.
 
 ```{r}
 #| label: regresion-combinada
@@ -335,8 +335,8 @@ Los intervalos de casos completos son de Wald; los combinados incorporan incerti
 
 ## 7. Fuentes
 
-- Base asignada al grupo: **complicaciones_pie_diab.csv**.
-- [Grabación del sábado 28 de noviembre de 2026](https://upsjb-edu-pe.zoom.us/rec/play/nsYYw6SJE2IZ938WYCuJqe8bEHVFEGZuRR5oiAXkuJZYxgzbyd938fOQmms9uiEXz3plRjvUJNtZUnXm.scHwGn-2VXy4gq7h): indicaciones de PC 4.2 al inicio de la clase, después de 00:07:47.
+- Base asignada al grupo: complicaciones_pie_diab.csv.
+- [Grabación del sábado 28 de noviembre de 2026](https://upsjb-edu-pe.zoom.us/rec/play/nsYYw6SJE2IZ938WYCuJqe8bEHVFEGZuRR5oiAXkuJZYxgzbyd938fOQmms9uiEXz3plRjvUJNtZUnXm.scHwGn-2VXy4gq7h).
 - [Guía de clase: 14_imput_mice.qmd](https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/14_imput_mice.qmd).
 - [MICE: argumentos y métodos](https://amices.org/mice/reference/mice.html).
 - [PMM](https://amices.org/mice/reference/mice.impute.pmm.html).
