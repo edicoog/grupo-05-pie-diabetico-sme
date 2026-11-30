@@ -1,9 +1,8 @@
-# Grupo 05 — Pie diabetico
+# GRUPO 05 PC_4_3_Pie_diabetico
 
 **Curso:** Sistematización y métodos estadísticos  
 **Docente:** Dr. Castro López, Segundo Vicente  
 **Sección:** Sábado  
-**Cuenta administradora prevista:** `hugotambraico3-star`
 
 ## Integrantes
 
@@ -13,13 +12,13 @@
 4. Calderon Chancas Erika Milagros
 5. Zurita Martinez Lexmy Giovana
 
-## Objetivo
+## 1. Objetivo
 
-Organizar y reproducir los análisis realizados con la base asignada al grupo. El proyecto reúne el análisis de agrupamiento de la PC 4.1 y la aplicación y exploración de imputación múltiple con MICE de la PC 4.2.
+Este repositorio reúne los trabajos de agrupamiento de la PC 4.1 y de imputación de datos con MICE de la PC 4.2. Cada documento incluye el procedimiento, los resultados y su interpretación.
 
-262 registros, 131 casos y 131 controles. La PC 4.2 utiliza los faltantes de urea e hipertensión y distingue las ausencias estructurales de las complicaciones.
+Se utiliza la base complicaciones_pie_diab.csv, con 262 registros: 131 casos y 131 controles. En la PC 4.2 se imputan los datos faltantes de urea e hipertensión. Las complicaciones que no corresponden a los controles se mantienen sin imputar.
 
-## Contenido
+## 2. Contenido
 
 | Carpeta o archivo | Contenido |
 |---|---|
@@ -27,6 +26,6 @@ Organizar y reproducir los análisis realizados con la base asignada al grupo. E
 | `scripts/Grupo_05_PC_4_1.qmd` | Agrupamiento y componentes principales. |
 | `scripts/Grupo_05_PC_4_2_Pie_diabetico.qmd` | Datos faltantes, MICE, exploración e interpretación. |
 | `informes/scripts/` | Informes HTML con tablas y gráficos incorporados. |
-| `00_instalar_paquetes.R` | Instalación de paquetes faltantes, por separado de los informes. |
+| `00_instalar_paquetes.R` | Paquetes necesarios para ejecutar los análisis. |
 | `Grupo_05.Rproj` | Proyecto para abrir en RStudio. |
 | `_quarto.yml` | Configuración de ejecución y salida de los informes. |
