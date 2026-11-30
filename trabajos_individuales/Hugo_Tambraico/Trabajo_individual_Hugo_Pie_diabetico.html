@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trabajo individual: urea y grupo clínico en pie diabético</title>
+  <style>
+    :root{--ink:#263238;--muted:#52616b;--blue:#26738e;--orange:#b65d37;--line:#dce3e7;--wash:#f3f7f8}
+    body{max-width:940px;margin:0 auto;padding:34px 24px 60px;font:16px/1.65 Arial,sans-serif;color:var(--ink)}
+    h1{font-size:2rem;line-height:1.2;margin:0 0 .5rem}h2{margin-top:2rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);font-size:1.35rem}
+    p{margin:.65rem 0} .meta,.note{color:var(--muted)} .meta{margin:0 0 1.5rem}.callout{background:var(--wash);border-left:4px solid var(--blue);padding:12px 16px;margin:16px 0}
+    table{border-collapse:collapse;width:100%;margin:1rem 0 1.5rem;font-size:.95rem}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--wash)}
+    .figure{margin:1.2rem 0 1.8rem;border:1px solid var(--line);padding:12px;border-radius:6px}.figure svg{width:100%;height:auto}.caption{font-size:.9rem;color:var(--muted);margin:.45rem 0 0}
+    code{background:var(--wash);padding:2px 5px;border-radius:3px} footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;color:var(--muted);font-size:.9rem}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Trabajo individual: urea y grupo clínico en pie diabético</h1>
+    <p class="meta"><strong>Alumno:</strong> Tambraico Castro Hugo<br>
+      <strong>Curso:</strong> Sistematización y métodos estadísticos<br>
+      <strong>Docente:</strong> Dr. Castro López, Segundo Vicente · <strong>Sección:</strong> Sábado</p>
+  </header>
+
+  <h2>1. Pregunta y objetivo</h2>
+  <p>¿La distribución de la urea difiere entre los registros clasificados como caso y control?</p>
+  <p>Se describe la urea en ambos grupos y se comparan sus distribuciones con la prueba de rangos de Wilcoxon para dos muestras independientes. Se utiliza la base <code>complicaciones_pie_diab.csv</code> asignada al grupo 05, sin modificarla.</p>
+
+  <h2>2. Revisión de datos</h2>
+  <table>
+    <thead><tr><th>Revisión</th><th>Cantidad</th></tr></thead>
+    <tbody>
+      <tr><td>Registros originales</td><td>262</td></tr>
+      <tr><td>Casos</td><td>131</td></tr>
+      <tr><td>Controles</td><td>131</td></tr>
+      <tr><td>Ureas observadas</td><td>259</td></tr>
+      <tr><td>Ureas faltantes</td><td>3</td></tr>
+    </tbody>
+  </table>
+  <p>Los tres valores faltantes corresponden a controles. Se analizaron los 259 registros con urea y grupo disponibles; no se sustituyeron los faltantes por cero ni se imputaron. El archivo no indica la unidad de la urea, así que se mantiene la escala registrada.</p>
+
+  <h2>3. Descripción por grupo</h2>
+  <table>
+    <thead><tr><th>Grupo</th><th>n</th><th>Media</th><th>DE</th><th>Q1</th><th>Mediana</th><th>Q3</th><th>Mínimo</th><th>Máximo</th></tr></thead>
+    <tbody>
+      <tr><td>Control</td><td>128</td><td>46,17</td><td>33,01</td><td>26</td><td>37,5</td><td>55,25</td><td>0,9</td><td>236</td></tr>
+      <tr><td>Caso</td><td>131</td><td>42,73</td><td>20,72</td><td>28</td><td>38</td><td>54,5</td><td>11</td><td>120</td></tr>
+    </tbody>
+  </table>
+  <figure class="figure">
+    <svg viewBox="0 0 860 310" role="img" aria-labelledby="plot-title plot-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="plot-title">Diagramas de caja de urea para controles y casos</title>
+      <desc id="plot-desc">Los diagramas muestran medianas casi iguales, alrededor de 38, y valores extremos en ambos grupos.</desc>
+      <rect x="0" y="0" width="860" height="310" fill="white"/>
+      <text x="430" y="28" text-anchor="middle" font-family="Arial" font-size="17" fill="#263238">Urea por grupo registrado</text>
+      <g font-family="Arial" font-size="13" fill="#52616b" stroke="#dce3e7">
+        <line x1="100" y1="252" x2="760" y2="252" stroke="#60727d"/>
+        <line x1="100" y1="56" x2="100" y2="252"/><line x1="232" y1="56" x2="232" y2="252"/>
+        <line x1="364" y1="56" x2="364" y2="252"/><line x1="496" y1="56" x2="496" y2="252"/>
+        <line x1="628" y1="56" x2="628" y2="252"/><line x1="760" y1="56" x2="760" y2="252"/>
+        <text x="100" y="275" text-anchor="middle" stroke="none">0</text><text x="232" y="275" text-anchor="middle" stroke="none">50</text>
+        <text x="364" y="275" text-anchor="middle" stroke="none">100</text><text x="496" y="275" text-anchor="middle" stroke="none">150</text>
+        <text x="628" y="275" text-anchor="middle" stroke="none">200</text><text x="760" y="275" text-anchor="middle" stroke="none">250</text>
+      </g>
+      <text x="430" y="300" text-anchor="middle" font-family="Arial" font-size="14" fill="#263238">Urea (unidad no especificada en el archivo)</text>
+      <text x="82" y="112" text-anchor="end" font-family="Arial" font-size="14" fill="#26738e">Control (n=128)</text>
+      <text x="82" y="202" text-anchor="end" font-family="Arial" font-size="14" fill="#b65d37">Caso (n=131)</text>
+      <g stroke="#26738e" fill="#26738e" stroke-width="2">
+        <line x1="102" y1="106" x2="343" y2="106"/><line x1="102" y1="95" x2="102" y2="117"/><line x1="343" y1="95" x2="343" y2="117"/>
+        <rect x="169" y="88" width="77" height="36" fill="#d7eaf0"/><line x1="199" y1="88" x2="199" y2="124" stroke-width="3"/>
+        <circle cx="364" cy="106" r="4"/><circle cx="364" cy="96" r="4"/><circle cx="636" cy="106" r="4"/><circle cx="456" cy="116" r="4"/><circle cx="722" cy="96" r="4"/><circle cx="483" cy="106" r="4"/>
+      </g>
+      <g stroke="#b65d37" fill="#b65d37" stroke-width="2">
+        <line x1="129" y1="196" x2="340" y2="196"/><line x1="129" y1="185" x2="129" y2="207"/><line x1="340" y1="185" x2="340" y2="207"/>
+        <rect x="174" y="178" width="70" height="36" fill="#f2dfd8"/><line x1="200" y1="178" x2="200" y2="214" stroke-width="3"/>
+        <circle cx="369" cy="196" r="4"/><circle cx="372" cy="186" r="4"/><circle cx="416" cy="206" r="4"/>
+      </g>
+    </svg>
+    <figcaption class="caption">La caja cubre el 50 % central de los valores. Los puntos separados representan valores extremos según la regla de 1,5 rangos intercuartílicos.</figcaption>
+  </figure>
+  <p>Las medianas fueron 37,5 en controles y 38 en casos. El control contiene valores extremos más altos, por lo que su media y desviación estándar son más sensibles a esa asimetría; la comparación inferencial se basa en rangos.</p>
+
+  <h2>4. Hipótesis, procedimiento y resultado</h2>
+  <ul>
+    <li><strong>H₀:</strong> la distribución de urea es igual en casos y controles.</li>
+    <li><strong>H₁:</strong> las distribuciones de urea difieren entre casos y controles.</li>
+  </ul>
+  <p>Se aplica la prueba bilateral de rangos de Wilcoxon con α = 0,05. El estadístico fue <strong>W = 8405,5</strong> y el valor p fue <strong>0,9722</strong>. La estimación de Hodges–Lehmann para control menos caso fue aproximadamente 0 (IC del 95 %: −5 a 5 unidades registradas).</p>
+  <div class="callout"><strong>Interpretación:</strong> como p ≥ 0,05, no se rechaza H₀. En esta muestra no se encontró evidencia suficiente de una diferencia en las distribuciones de urea. Esto no demuestra que las distribuciones sean idénticas. La prueba evalúa rangos y no una diferencia de medias.</div>
+
+  <h2>5. Conclusión y límites</h2>
+  <p>Con los registros disponibles, las medianas y los rangos intercuartílicos son parecidos y la prueba de Wilcoxon no detectó una diferencia estadísticamente significativa. La conclusión se limita a esta base; no es un análisis ajustado y no permite afirmar causalidad.</p>
+  <p>La selección inicial contiene igual número de casos y controles, por lo que sus proporciones no estiman prevalencia poblacional. Además, faltan tres mediciones de urea en controles y el archivo no documenta la unidad de medida.</p>
+
+  <h2>6. Referencia</h2>
+  <p>R Core Team. <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html">Documentación de wilcox.test</a>. Base asignada: <code>complicaciones_pie_diab.csv</code>, conservada sin cambios.</p>
+  <footer>Informe individual de Hugo Tambraico · Grupo 05 · Sistematización y métodos estadísticos</footer>
+</body>
+</html>
