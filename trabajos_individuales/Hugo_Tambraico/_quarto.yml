@@ -1,0 +1,6 @@
+project:
+  type: default
+  execute-dir: project
+  render:
+    - Trabajo_individual_Hugo_Pie_diabetico.qmd
+lang: es
