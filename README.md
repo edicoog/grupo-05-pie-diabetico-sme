@@ -29,3 +29,10 @@ Se utiliza la base complicaciones_pie_diab.csv, con 262 registros: 131 casos y 1
 | `00_instalar_paquetes.R` | Paquetes necesarios para ejecutar los análisis. |
 | `Grupo_05.Rproj` | Proyecto para abrir en RStudio. |
 | `_quarto.yml` | Configuración de ejecución y salida de los informes. |
+
+
+## 3. Trabajo individual
+
+[Trabajo individual de Hugo Tambraico](trabajos_individuales/Hugo_Tambraico/): comparación de la distribución de urea entre casos y controles.
+
+[Ver informe HTML](trabajos_individuales/Hugo_Tambraico/Trabajo_individual_Hugo_Pie_diabetico.html) · [Abrir archivo QMD](trabajos_individuales/Hugo_Tambraico/Trabajo_individual_Hugo_Pie_diabetico.qmd)
