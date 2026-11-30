@@ -2215,7 +2215,7 @@ vertical-align: -.125em;
     <h2 id="toc-title">Contenido</h2>
    
   <ul class="collapse">
-  <li><a href="#objetivo-y-actividad" id="toc-objetivo-y-actividad" class="nav-link active" data-scroll-target="#objetivo-y-actividad">1. Objetivo y actividad</a></li>
+  <li><a href="#objetivo" id="toc-objetivo" class="nav-link active" data-scroll-target="#objetivo">1. Objetivo</a></li>
   <li><a href="#importación-selección-y-faltantes" id="toc-importación-selección-y-faltantes" class="nav-link" data-scroll-target="#importación-selección-y-faltantes">2. Importación, selección y faltantes</a></li>
   <li><a href="#preparación-y-aplicación-de-mice" id="toc-preparación-y-aplicación-de-mice" class="nav-link" data-scroll-target="#preparación-y-aplicación-de-mice">3. Preparación y aplicación de MICE</a></li>
   <li><a href="#exploración-de-los-datos-imputados" id="toc-exploración-de-los-datos-imputados" class="nav-link" data-scroll-target="#exploración-de-los-datos-imputados">4. Exploración de los datos imputados</a></li>
@@ -2259,10 +2259,10 @@ vertical-align: -.125em;
 
 <p><strong>Curso:</strong> SISTEMATIZACIÓN Y MÉTODOS ESTADÍSTICOS<br>
 <strong>Docente:</strong> Dr. Castro López, Segundo Vicente</p>
-<section id="objetivo-y-actividad" class="level2">
-<h2 class="anchored" data-anchor-id="objetivo-y-actividad">1. Objetivo y actividad</h2>
-<p>Se documentan la <strong>aplicación de imputación múltiple con MICE</strong> y la <strong>exploración de los datos imputados</strong>, utilizando la base del grupo 05, <code>complicaciones_pie_diab.csv</code>. Se identifican los faltantes, se seleccionan métodos según el tipo de variable y se revisan las cadenas, distribuciones y valores completados. Como aplicación posterior, se combinan regresiones logísticas de pertenencia al grupo caso.</p>
-<p>La clase del sábado 28 de noviembre de 2026 identifica estos dos componentes como la PC 4.2 y permite usar la base asignada cuando es compatible. Aquí se utilizan <strong>faltantes existentes en el archivo</strong>, sin ocultar ni generar ausencias artificiales. La base original se conserva intacta.</p>
+<section id="objetivo" class="level2">
+<h2 class="anchored" data-anchor-id="objetivo">1. Objetivo</h2>
+<p>Se documentan la aplicación de imputación múltiple con MICE y la exploración de los datos imputados, utilizando la base del grupo 05, <code>complicaciones_pie_diab.csv</code>. Se identifican los faltantes, se seleccionan métodos según el tipo de variable y se revisan las cadenas, distribuciones y valores completados. Como aplicación posterior, se combinan regresiones logísticas de pertenencia al grupo caso.</p>
+<p>Se utilizan los faltantes existentes en el archivo. La base original se conserva sin modificaciones.</p>
 </section>
 <section id="importación-selección-y-faltantes" class="level2">
 <h2 class="anchored" data-anchor-id="importación-selección-y-faltantes">2. Importación, selección y faltantes</h2>
@@ -2447,7 +2447,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 </table>
 </div>
 </div>
-<p>La base tiene <strong>262 registros y 28 variables</strong>: 131 casos y 131 controles. En las cinco variables seleccionadas faltan <strong>3 valores de urea y 4 de hipertensión</strong>; no se superponen, por lo que quedan <strong>255 registros completos y 7 incompletos</strong>. Un NA no se interpreta como cero ni como ausencia de hipertensión.</p>
+<p>La base tiene 262 registros y 28 variables: 131 casos y 131 controles. En las cinco variables seleccionadas faltan 3 valores de urea y 4 de hipertensión; no se superponen, por lo que quedan 255 registros completos y 7 incompletos. Un NA no se interpreta como cero ni como ausencia de hipertensión.</p>
 <p>La selección incluye variables disponibles en ambos grupos y evita imputar automáticamente ausencias ligadas al diseño. Las complicaciones como úlcera y el número de complicaciones carecen de registro en los 131 controles; esos vacíos no se tratan como pérdidas comunes a todos los registros. Tampoco se utiliza el identificador constante ni se incorpora la duración de úlcera como predictor general. El CSV completo se conserva sin cambios.</p>
 <section id="patrones-de-datos-faltantes" class="level3">
 <h3 class="anchored" data-anchor-id="patrones-de-datos-faltantes">2.1. Patrones de datos faltantes</h3>
@@ -2543,7 +2543,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 </div>
 </div>
 <p>La desviación estándar describe dispersión; no es un intervalo de confianza. Los denominadores de los incompletos varían según la información observada. No se realizan pruebas para escoger el método de tratamiento de faltantes: con solo siete registros incompletos, la comparación es descriptiva.</p>
-<p>La imputación se plantea bajo <strong>MAR</strong>, es decir, después de considerar la información observada incluida en el modelo, la ausencia no depende adicionalmente del valor no observado. Esta hipótesis no se puede verificar solamente con el archivo. Un porcentaje bajo de faltantes no elimina la posibilidad de sesgo.</p>
+<p>La imputación se plantea bajo MAR, es decir, después de considerar la información observada incluida en el modelo, la ausencia no depende adicionalmente del valor no observado. Esta hipótesis no se puede verificar solamente con el archivo. Un porcentaje bajo de faltantes no elimina la posibilidad de sesgo.</p>
 </section>
 </section>
 <section id="preparación-y-aplicación-de-mice" class="level2">
@@ -2607,8 +2607,8 @@ Attaching package: &#39;mice&#39;</code></pre>
 </table>
 </div>
 </div>
-<p><strong>PMM</strong> selecciona donantes observados con predicciones cercanas para imputar la urea transformada. <strong>Logreg</strong> utiliza un modelo logístico para imputar hipertensión, una variable binaria. Las variables completas participan como predictoras, pero no se reemplazan. El grupo se incorpora porque forma parte del modelo posterior. <a href="https://amices.org/mice/reference/mice.html">Documentación de MICE</a>, <a href="https://amices.org/mice/reference/mice.impute.pmm.html">PMM</a>.</p>
-<p>Se utilizan <strong>20 imputaciones, 20 iteraciones y semilla 3</strong>, siguiendo la guía de la clase. Las imputaciones son versiones alternativas de los mismos 262 registros; no representan pacientes adicionales.</p>
+<p>PMM selecciona donantes observados con predicciones cercanas para imputar la urea transformada. Logreg utiliza un modelo logístico para imputar hipertensión, una variable binaria. Las variables completas participan como predictoras, pero no se reemplazan. El grupo se incorpora porque forma parte del modelo posterior. <a href="https://amices.org/mice/reference/mice.html">Documentación de MICE</a>, <a href="https://amices.org/mice/reference/mice.impute.pmm.html">PMM</a>.</p>
+<p>Se utilizan 20 imputaciones, 20 iteraciones y semilla 3. Las imputaciones son versiones alternativas de los mismos 262 registros; no representan pacientes adicionales.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2664,7 +2664,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (n_eventos <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="fu">kable</span>(imputados<span class="sc">$</span>loggedEvents)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>La ejecución registra <strong>0 incidencias</strong> y completa las siete celdas en cada versión. Conservar los datos observados y no registrar incidencias son controles de ejecución, no pruebas de que se hayan recuperado los valores verdaderos.</p>
+<p>La ejecución registra 0 incidencias y completa las siete celdas en cada versión. Conservar los datos observados y no registrar incidencias son controles de ejecución, no pruebas de que se hayan recuperado los valores verdaderos.</p>
 </section>
 <section id="exploración-de-los-datos-imputados" class="level2">
 <h2 class="anchored" data-anchor-id="exploración-de-los-datos-imputados">4. Exploración de los datos imputados</h2>
@@ -2823,7 +2823,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 </section>
 <section id="aplicación-posterior-regresiones-logísticas-combinadas" class="level2">
 <h2 class="anchored" data-anchor-id="aplicación-posterior-regresiones-logísticas-combinadas">5. Aplicación posterior: regresiones logísticas combinadas</h2>
-<p>Se modela la pertenencia al <strong>grupo caso</strong>, usando control como referencia. Se incluyen edad, sexo, urea e hipertensión. Las proporciones 131/262 son parte de la composición caso/control y <strong>no estiman prevalencia poblacional</strong>. No se interpreta el modelo como riesgo absoluto.</p>
+<p>Se modela la pertenencia al grupo caso, usando control como referencia. Se incluyen edad, sexo, urea e hipertensión. Las proporciones 131/262 son parte de la composición caso/control y no estiman prevalencia poblacional. No se interpreta el modelo como riesgo absoluto.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2987,8 +2987,8 @@ Attaching package: &#39;mice&#39;</code></pre>
 <section id="fuentes" class="level2">
 <h2 class="anchored" data-anchor-id="fuentes">7. Fuentes</h2>
 <ul>
-<li>Base asignada al grupo: <strong>complicaciones_pie_diab.csv</strong>.</li>
-<li><a href="https://upsjb-edu-pe.zoom.us/rec/play/nsYYw6SJE2IZ938WYCuJqe8bEHVFEGZuRR5oiAXkuJZYxgzbyd938fOQmms9uiEXz3plRjvUJNtZUnXm.scHwGn-2VXy4gq7h">Grabación del sábado 28 de noviembre de 2026</a>: indicaciones de PC 4.2 al inicio de la clase, después de 00:07:47.</li>
+<li>Base asignada al grupo: complicaciones_pie_diab.csv.</li>
+<li><a href="https://upsjb-edu-pe.zoom.us/rec/play/nsYYw6SJE2IZ938WYCuJqe8bEHVFEGZuRR5oiAXkuJZYxgzbyd938fOQmms9uiEXz3plRjvUJNtZUnXm.scHwGn-2VXy4gq7h">Grabación del sábado 28 de noviembre de 2026</a>.</li>
 <li><a href="https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/14_imput_mice.qmd">Guía de clase: 14_imput_mice.qmd</a>.</li>
 <li><a href="https://amices.org/mice/reference/mice.html">MICE: argumentos y métodos</a>.</li>
 <li><a href="https://amices.org/mice/reference/mice.impute.pmm.html">PMM</a>.</li>
@@ -3485,11 +3485,11 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a>**Curso:** SISTEMATIZACIÓN Y MÉTODOS ESTADÍSTICOS  </span>
 <span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a>**Docente:** Dr. Castro López, Segundo Vicente</span>
 <span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Objetivo y actividad</span></span>
+<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Objetivo</span></span>
 <span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a>Se documentan la **aplicación de imputación múltiple con MICE** y la **exploración de los datos imputados**, utilizando la base del grupo 05, <span class="in">`complicaciones_pie_diab.csv`</span>. Se identifican los faltantes, se seleccionan métodos según el tipo de variable y se revisan las cadenas, distribuciones y valores completados. Como aplicación posterior, se combinan regresiones logísticas de pertenencia al grupo caso.</span>
+<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a>Se documentan la aplicación de imputación múltiple con MICE y la exploración de los datos imputados, utilizando la base del grupo 05, <span class="in">`complicaciones_pie_diab.csv`</span>. Se identifican los faltantes, se seleccionan métodos según el tipo de variable y se revisan las cadenas, distribuciones y valores completados. Como aplicación posterior, se combinan regresiones logísticas de pertenencia al grupo caso.</span>
 <span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a>La clase del sábado 28 de noviembre de 2026 identifica estos dos componentes como la PC 4.2 y permite usar la base asignada cuando es compatible. Aquí se utilizan **faltantes existentes en el archivo**, sin ocultar ni generar ausencias artificiales. La base original se conserva intacta.</span>
+<span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a>Se utilizan los faltantes existentes en el archivo. La base original se conserva sin modificaciones.</span>
 <span id="cb21-40"><a href="#cb21-40" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-41"><a href="#cb21-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. Importación, selección y faltantes</span></span>
 <span id="cb21-42"><a href="#cb21-42" aria-hidden="true" tabindex="-1"></a></span>
@@ -3550,7 +3550,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb21-101"><a href="#cb21-101" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Información disponible por registro&quot;</span>)</span>
 <span id="cb21-102"><a href="#cb21-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb21-103"><a href="#cb21-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-104"><a href="#cb21-104" aria-hidden="true" tabindex="-1"></a>La base tiene **`r nrow(base)` registros y `r ncol(base)` variables**: `r sum(base$grupo == &quot;caso&quot;)` casos y `r sum(base$grupo == &quot;control&quot;)` controles. En las cinco variables seleccionadas faltan **3 valores de urea y 4 de hipertensión**; no se superponen, por lo que quedan **255 registros completos y 7 incompletos**. Un NA no se interpreta como cero ni como ausencia de hipertensión.</span>
+<span id="cb21-104"><a href="#cb21-104" aria-hidden="true" tabindex="-1"></a>La base tiene <span class="in">`r nrow(base)`</span> registros y <span class="in">`r ncol(base)`</span> variables: <span class="in">`r sum(base$grupo == &quot;caso&quot;)`</span> casos y <span class="in">`r sum(base$grupo == &quot;control&quot;)`</span> controles. En las cinco variables seleccionadas faltan 3 valores de urea y 4 de hipertensión; no se superponen, por lo que quedan 255 registros completos y 7 incompletos. Un NA no se interpreta como cero ni como ausencia de hipertensión.</span>
 <span id="cb21-105"><a href="#cb21-105" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-106"><a href="#cb21-106" aria-hidden="true" tabindex="-1"></a>La selección incluye variables disponibles en ambos grupos y evita imputar automáticamente ausencias ligadas al diseño. Las complicaciones como úlcera y el número de complicaciones carecen de registro en los 131 controles; esos vacíos no se tratan como pérdidas comunes a todos los registros. Tampoco se utiliza el identificador constante ni se incorpora la duración de úlcera como predictor general. El CSV completo se conserva sin cambios.</span>
 <span id="cb21-107"><a href="#cb21-107" aria-hidden="true" tabindex="-1"></a></span>
@@ -3601,7 +3601,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb21-156"><a href="#cb21-156" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-157"><a href="#cb21-157" aria-hidden="true" tabindex="-1"></a>La desviación estándar describe dispersión; no es un intervalo de confianza. Los denominadores de los incompletos varían según la información observada. No se realizan pruebas para escoger el método de tratamiento de faltantes: con solo siete registros incompletos, la comparación es descriptiva.</span>
 <span id="cb21-158"><a href="#cb21-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-159"><a href="#cb21-159" aria-hidden="true" tabindex="-1"></a>La imputación se plantea bajo **MAR**, es decir, después de considerar la información observada incluida en el modelo, la ausencia no depende adicionalmente del valor no observado. Esta hipótesis no se puede verificar solamente con el archivo. Un porcentaje bajo de faltantes no elimina la posibilidad de sesgo.</span>
+<span id="cb21-159"><a href="#cb21-159" aria-hidden="true" tabindex="-1"></a>La imputación se plantea bajo MAR, es decir, después de considerar la información observada incluida en el modelo, la ausencia no depende adicionalmente del valor no observado. Esta hipótesis no se puede verificar solamente con el archivo. Un porcentaje bajo de faltantes no elimina la posibilidad de sesgo.</span>
 <span id="cb21-160"><a href="#cb21-160" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-161"><a href="#cb21-161" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. Preparación y aplicación de MICE</span></span>
 <span id="cb21-162"><a href="#cb21-162" aria-hidden="true" tabindex="-1"></a></span>
@@ -3625,9 +3625,9 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb21-182"><a href="#cb21-182" aria-hidden="true" tabindex="-1"></a>      <span class="at">row.names =</span> <span class="cn">FALSE</span>, <span class="at">caption =</span> <span class="st">&quot;Método según el tipo y la disponibilidad de la variable&quot;</span>)</span>
 <span id="cb21-183"><a href="#cb21-183" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb21-184"><a href="#cb21-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-185"><a href="#cb21-185" aria-hidden="true" tabindex="-1"></a>**PMM** selecciona donantes observados con predicciones cercanas para imputar la urea transformada. **Logreg** utiliza un modelo logístico para imputar hipertensión, una variable binaria. Las variables completas participan como predictoras, pero no se reemplazan. El grupo se incorpora porque forma parte del modelo posterior. <span class="co">[</span><span class="ot">Documentación de MICE</span><span class="co">](https://amices.org/mice/reference/mice.html)</span>, <span class="co">[</span><span class="ot">PMM</span><span class="co">](https://amices.org/mice/reference/mice.impute.pmm.html)</span>.</span>
+<span id="cb21-185"><a href="#cb21-185" aria-hidden="true" tabindex="-1"></a>PMM selecciona donantes observados con predicciones cercanas para imputar la urea transformada. Logreg utiliza un modelo logístico para imputar hipertensión, una variable binaria. Las variables completas participan como predictoras, pero no se reemplazan. El grupo se incorpora porque forma parte del modelo posterior. <span class="co">[</span><span class="ot">Documentación de MICE</span><span class="co">](https://amices.org/mice/reference/mice.html)</span>, <span class="co">[</span><span class="ot">PMM</span><span class="co">](https://amices.org/mice/reference/mice.impute.pmm.html)</span>.</span>
 <span id="cb21-186"><a href="#cb21-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-187"><a href="#cb21-187" aria-hidden="true" tabindex="-1"></a>Se utilizan **20 imputaciones, 20 iteraciones y semilla 3**, siguiendo la guía de la clase. Las imputaciones son versiones alternativas de los mismos 262 registros; no representan pacientes adicionales.</span>
+<span id="cb21-187"><a href="#cb21-187" aria-hidden="true" tabindex="-1"></a>Se utilizan 20 imputaciones, 20 iteraciones y semilla 3. Las imputaciones son versiones alternativas de los mismos 262 registros; no representan pacientes adicionales.</span>
 <span id="cb21-188"><a href="#cb21-188" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-191"><a href="#cb21-191" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb21-192"><a href="#cb21-192" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ejecutar-mice</span></span>
@@ -3651,7 +3651,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb21-210"><a href="#cb21-210" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (n_eventos <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="fu">kable</span>(imputados<span class="sc">$</span>loggedEvents)</span>
 <span id="cb21-211"><a href="#cb21-211" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb21-212"><a href="#cb21-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-213"><a href="#cb21-213" aria-hidden="true" tabindex="-1"></a>La ejecución registra **`r n_eventos` incidencias** y completa las siete celdas en cada versión. Conservar los datos observados y no registrar incidencias son controles de ejecución, no pruebas de que se hayan recuperado los valores verdaderos.</span>
+<span id="cb21-213"><a href="#cb21-213" aria-hidden="true" tabindex="-1"></a>La ejecución registra <span class="in">`r n_eventos`</span> incidencias y completa las siete celdas en cada versión. Conservar los datos observados y no registrar incidencias son controles de ejecución, no pruebas de que se hayan recuperado los valores verdaderos.</span>
 <span id="cb21-214"><a href="#cb21-214" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-215"><a href="#cb21-215" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Exploración de los datos imputados</span></span>
 <span id="cb21-216"><a href="#cb21-216" aria-hidden="true" tabindex="-1"></a></span>
@@ -3726,7 +3726,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb21-291"><a href="#cb21-291" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-292"><a href="#cb21-292" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Aplicación posterior: regresiones logísticas combinadas</span></span>
 <span id="cb21-293"><a href="#cb21-293" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-294"><a href="#cb21-294" aria-hidden="true" tabindex="-1"></a>Se modela la pertenencia al **grupo caso**, usando control como referencia. Se incluyen edad, sexo, urea e hipertensión. Las proporciones 131/262 son parte de la composición caso/control y **no estiman prevalencia poblacional**. No se interpreta el modelo como riesgo absoluto.</span>
+<span id="cb21-294"><a href="#cb21-294" aria-hidden="true" tabindex="-1"></a>Se modela la pertenencia al grupo caso, usando control como referencia. Se incluyen edad, sexo, urea e hipertensión. Las proporciones 131/262 son parte de la composición caso/control y no estiman prevalencia poblacional. No se interpreta el modelo como riesgo absoluto.</span>
 <span id="cb21-295"><a href="#cb21-295" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-298"><a href="#cb21-298" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb21-299"><a href="#cb21-299" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: regresion-combinada</span></span>
@@ -3788,8 +3788,8 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb21-359"><a href="#cb21-359" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-360"><a href="#cb21-360" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7. Fuentes</span></span>
 <span id="cb21-361"><a href="#cb21-361" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-362"><a href="#cb21-362" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Base asignada al grupo: **complicaciones_pie_diab.csv**.</span>
-<span id="cb21-363"><a href="#cb21-363" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Grabación del sábado 28 de noviembre de 2026</span><span class="co">](https://upsjb-edu-pe.zoom.us/rec/play/nsYYw6SJE2IZ938WYCuJqe8bEHVFEGZuRR5oiAXkuJZYxgzbyd938fOQmms9uiEXz3plRjvUJNtZUnXm.scHwGn-2VXy4gq7h)</span>: indicaciones de PC 4.2 al inicio de la clase, después de 00<span class="sc">:07:</span>47.</span>
+<span id="cb21-362"><a href="#cb21-362" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Base asignada al grupo: complicaciones_pie_diab.csv.</span>
+<span id="cb21-363"><a href="#cb21-363" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Grabación del sábado 28 de noviembre de 2026</span><span class="co">](https://upsjb-edu-pe.zoom.us/rec/play/nsYYw6SJE2IZ938WYCuJqe8bEHVFEGZuRR5oiAXkuJZYxgzbyd938fOQmms9uiEXz3plRjvUJNtZUnXm.scHwGn-2VXy4gq7h)</span>.</span>
 <span id="cb21-364"><a href="#cb21-364" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Guía de clase: 14_imput_mice.qmd</span><span class="co">](https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/14_imput_mice.qmd)</span>.</span>
 <span id="cb21-365"><a href="#cb21-365" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">MICE: argumentos y métodos</span><span class="co">](https://amices.org/mice/reference/mice.html)</span>.</span>
 <span id="cb21-366"><a href="#cb21-366" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">PMM</span><span class="co">](https://amices.org/mice/reference/mice.impute.pmm.html)</span>.</span>

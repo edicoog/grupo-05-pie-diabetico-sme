@@ -2263,9 +2263,8 @@ vertical-align: -.125em;
 <strong>Docente:</strong> Dr. Castro López, Segundo Vicente</p>
 <section id="objetivo-y-base-del-grupo" class="level2">
 <h2 class="anchored" data-anchor-id="objetivo-y-base-del-grupo">1. Objetivo y base del grupo</h2>
-<p>El objetivo es identificar conjuntos de registros con características numéricas similares en la base <strong>complicaciones_pie_diab.csv</strong>, asignada al grupo 05. Se aplica la secuencia de la clase del sábado 21 de noviembre de 2026: preparación, estandarización, distancias, agrupamiento jerárquico, k-means y visualización mediante componentes principales.</p>
-<p>En la grabación, aproximadamente en <strong>00:41:09</strong>, se indica revisar la base asignada y utilizarla cuando permita aplicar los procedimientos. En esta base se dispone de variables numéricas con las que es posible desarrollar el ejercicio.</p>
-<p>El agrupamiento es exploratorio y no supervisado. La columna original <code>grupo</code>, con categorías caso y control, <strong>no interviene en la formación de los clústeres</strong>. Los clústeres no reemplazan esas categorías ni constituyen diagnósticos. La selección de casos y controles tampoco permite interpretar sus proporciones como prevalencia poblacional.</p>
+<p>El objetivo es identificar conjuntos de registros con características numéricas similares en la base complicaciones_pie_diab.csv, asignada al grupo 05. Se realizan la preparación y estandarización de los datos, el cálculo de distancias, el agrupamiento jerárquico, k-means y la visualización mediante componentes principales.</p>
+<p>El agrupamiento es exploratorio y no supervisado. La columna original <code>grupo</code>, con categorías caso y control, no interviene en la formación de los clústeres. Los clústeres no reemplazan esas categorías ni constituyen diagnósticos. La selección de casos y controles tampoco permite interpretar sus proporciones como prevalencia poblacional.</p>
 </section>
 <section id="importación-y-revisión-de-los-datos" class="level2">
 <h2 class="anchored" data-anchor-id="importación-y-revisión-de-los-datos">2. Importación y revisión de los datos</h2>
@@ -2354,9 +2353,9 @@ vertical-align: -.125em;
 <p>La base contiene 262 registros y 28 columnas. La columna <code>id</code> tiene el mismo valor en todos los registros, por lo que no se utiliza como identificador individual ni como variable del análisis. Se conserva el número de fila original para reconocer cada registro.</p>
 <section id="selección-de-las-variables-numéricas" class="level3">
 <h3 class="anchored" data-anchor-id="selección-de-las-variables-numéricas">2.1. Selección de las variables numéricas</h3>
-<p>Se utilizan <strong>edad, presión arterial diastólica, número registrado de comorbilidades y urea</strong>. El número de comorbilidades es un conteo, no un código de categorías.</p>
+<p>Se utilizan edad, presión arterial diastólica, número registrado de comorbilidades y urea. El número de comorbilidades es un conteo, no un código de categorías.</p>
 <p>Se omiten del agrupamiento las categorías clínicas, las complicaciones y el grupo caso/control. También se omiten variables que requieren una revisión adicional de calidad: por ejemplo, existe una presión sistólica de 15 junto a una diastólica de 66, y un IMC de 3. No se sustituyen esos valores por cifras supuestas ni se eliminan sus filas por ese motivo; simplemente esas variables no forman parte de la matriz elegida.</p>
-<p>Hay una limitación adicional: en ocho registros aparece <code>comorbilidades = &quot;No&quot;</code> junto con un conteo positivo. Se conserva <code>num_comorbilidades</code> tal como fue registrado, sin reconstruirlo a partir de otras columnas. Por ello, su interpretación se refiere al <strong>conteo registrado</strong> y los resultados son provisionales respecto a la calidad de esa medición.</p>
+<p>Hay una limitación adicional: en ocho registros aparece <code>comorbilidades = &quot;No&quot;</code> junto con un conteo positivo. Se conserva <code>num_comorbilidades</code> tal como fue registrado, sin reconstruirlo a partir de otras columnas. Por ello, su interpretación se refiere al conteo registrado y los resultados son provisionales respecto a la calidad de esa medición.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2442,7 +2441,7 @@ vertical-align: -.125em;
 </table>
 </div>
 </div>
-<p><strong>Interpretación.</strong> Se analizan <strong>259 de 262 registros</strong>. Se excluyen únicamente 3 registros porque no tienen urea registrada. No se reemplazan faltantes por cero. Ambos métodos utilizan exactamente las mismas filas y variables.</p>
+<p>Interpretación. Se analizan 259 de 262 registros. Se excluyen únicamente 3 registros porque no tienen urea registrada. No se reemplazan faltantes por cero. Ambos métodos utilizan exactamente las mismas filas y variables.</p>
 <p>La urea observada va de 0,90 a 236,00 en la escala del archivo. Se conserva ese rango sin recortar valores extremos. Como el CSV no documenta la unidad de urea, se presentan sus valores registrados sin asignarle una unidad no verificada.</p>
 </section>
 </section>
@@ -2641,8 +2640,8 @@ z_{ij} = \frac{x_{ij} - \bar{x}_{j}}{s_j}.
 </section>
 <section id="elección-del-número-de-grupos" class="level2">
 <h2 class="anchored" data-anchor-id="elección-del-número-de-grupos">4. Elección del número de grupos</h2>
-<p>Se calcula k-means con uno a ocho grupos y se obtiene la <strong>WSS</strong>, suma de cuadrados de las distancias de cada registro al centro de su grupo. El método del codo busca un punto después del cual añadir grupos reduce poco esa dispersión.</p>
-<p>Como apoyo se calcula la <strong>silueta media</strong>. Valores próximos a 1 indican mayor separación; próximos a 0 indican solapamiento; valores negativos corresponden a registros que, en promedio, están más cerca de otro grupo. No se calcula silueta para k = 1, por eso esa celda aparece como NA. <a href="https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/silhouette.html">Documentación de <code>silhouette()</code></a>.</p>
+<p>Se calcula k-means con uno a ocho grupos y se obtiene la WSS, suma de cuadrados de las distancias de cada registro al centro de su grupo. El método del codo busca un punto después del cual añadir grupos reduce poco esa dispersión.</p>
+<p>Como apoyo se calcula la silueta media. Valores próximos a 1 indican mayor separación; próximos a 0 indican solapamiento; valores negativos corresponden a registros que, en promedio, están más cerca de otro grupo. No se calcula silueta para k = 1, por eso esa celda aparece como NA. <a href="https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/silhouette.html">Documentación de <code>silhouette()</code></a>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2733,7 +2732,7 @@ z_{ij} = \frac{x_{ij} - \bar{x}_{j}}{s_j}.
 </div>
 </div>
 </div>
-<p><strong>Decisión.</strong> Se seleccionan <strong>4 grupos</strong>, porque esta solución tiene la mayor silueta media entre k = 2 y k = 8: 0,232. Sin embargo, la silueta de dos grupos es 0,228, muy cercana.</p>
+<p>Decisión. Se seleccionan 4 grupos, porque esta solución tiene la mayor silueta media entre k = 2 y k = 8: 0,232. Sin embargo, la silueta de dos grupos es 0,228, muy cercana.</p>
 <p>La curva no muestra un codo inequívoco y la separación es débil. Por ello, cuatro grupos se considera una solución exploratoria para describir estos datos, no una demostración de que existan cuatro tipos clínicos naturales. Tampoco se copia automáticamente el número de grupos del ejemplo de clase.</p>
 </section>
 <section id="agrupamiento-jerárquico-de-ward.d2" class="level2">
@@ -2805,7 +2804,7 @@ z_{ij} = \frac{x_{ij} - \bar{x}_{j}}{s_j}.
 </table>
 </div>
 </div>
-<p><strong>Interpretación.</strong> Ward produce grupos de 110, 91, 57, 1 registros. Uno contiene un solo registro, con urea de 236 en la escala del archivo. Este resultado muestra la sensibilidad del método a una observación extrema. Se mantiene el valor registrado porque no existe una fuente que permita corregirlo; el grupo de una sola observación no debe tratarse como un perfil clínico consolidado.</p>
+<p>Interpretación. Ward produce grupos de 110, 91, 57, 1 registros. Uno contiene un solo registro, con urea de 236 en la escala del archivo. Este resultado muestra la sensibilidad del método a una observación extrema. Se mantiene el valor registrado porque no existe una fuente que permita corregirlo; el grupo de una sola observación no debe tratarse como un perfil clínico consolidado.</p>
 </section>
 <section id="agrupamiento-con-k-means" class="level2">
 <h2 class="anchored" data-anchor-id="agrupamiento-con-k-means">6. Agrupamiento con k-means</h2>
@@ -2870,7 +2869,7 @@ z_{ij} = \frac{x_{ij} - \bar{x}_{j}}{s_j}.
 </table>
 </div>
 </div>
-<p>K-means forma grupos de <strong>62, 80, 101, 16 registros</strong>. Su WSS total es 577,82. La razón entre suma de cuadrados entre grupos y suma de cuadrados total es 44,01 %: resume la dispersión asociada a la separación entre centros, no la exactitud de una predicción clínica.</p>
+<p>K-means forma grupos de 62, 80, 101, 16 registros. Su WSS total es 577,82. La razón entre suma de cuadrados entre grupos y suma de cuadrados total es 44,01 %: resume la dispersión asociada a la separación entre centros, no la exactitud de una predicción clínica.</p>
 <p>Hay 13 registros con silueta negativa. Junto con la silueta media baja, esto indica solapamiento y limita la claridad de la clasificación.</p>
 <details>
 <summary>
@@ -3035,10 +3034,10 @@ Available components:
 </div>
 <p>En los centros estandarizados, un valor positivo está por encima de la media de la muestra y uno negativo por debajo. El segundo cuadro permite interpretar las diferencias en la escala registrada:</p>
 <ul>
-<li><strong>Grupo 1:</strong> reúne 62 registros. Tiene la mayor presión diastólica media (78,52), con edad media de 56,42 años y urea media de 33,71.</li>
-<li><strong>Grupo 2:</strong> reúne 80 registros. Presenta menor edad media (54,49 años) y menor número medio registrado de comorbilidades (0,65) que los otros grupos.</li>
-<li><strong>Grupo 3:</strong> reúne 101 registros. Tiene la mayor edad media (73,16 años) y un conteo medio registrado de comorbilidades de 2,37.</li>
-<li><strong>Grupo 4:</strong> reúne 16 registros. Destaca por su urea media de 116,75, mayor que la de los otros grupos. No es adecuado asignarle un diagnóstico o un nivel de riesgo solo por ese promedio.</li>
+<li>Grupo 1: reúne 62 registros. Tiene la mayor presión diastólica media (78,52), con edad media de 56,42 años y urea media de 33,71.</li>
+<li>Grupo 2: reúne 80 registros. Presenta menor edad media (54,49 años) y menor número medio registrado de comorbilidades (0,65) que los otros grupos.</li>
+<li>Grupo 3: reúne 101 registros. Tiene la mayor edad media (73,16 años) y un conteo medio registrado de comorbilidades de 2,37.</li>
+<li>Grupo 4: reúne 16 registros. Destaca por su urea media de 116,75, mayor que la de los otros grupos. No es adecuado asignarle un diagnóstico o un nivel de riesgo solo por ese promedio.</li>
 </ul>
 <p>Estas descripciones comparan medias. No todos los registros de un grupo tienen esos valores y las diferencias no implican causalidad. El conteo de comorbilidades debe leerse con la limitación de calidad señalada anteriormente.</p>
 </section>
@@ -3135,7 +3134,7 @@ Available components:
 </table>
 </div>
 </div>
-<p>Se usa <code>center = FALSE</code> y <code>scale. = FALSE</code> porque la matriz ya fue centrada y estandarizada. CP1 representa 32,18 % y CP2 representa 28,43 %. Juntas conservan <strong>60,61 %</strong> de la variación.</p>
+<p>Se usa <code>center = FALSE</code> y <code>scale. = FALSE</code> porque la matriz ya fue centrada y estandarizada. CP1 representa 32,18 % y CP2 representa 28,43 %. Juntas conservan 60,61 % de la variación.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -3156,11 +3155,11 @@ Available components:
 </div>
 </div>
 </div>
-<p><strong>Lectura del gráfico.</strong> Cada punto es un registro y su color indica el grupo. La cercanía describe posiciones similares en estas dos componentes. El plano omite 39,39 % de la variación, por lo que no muestra todas las distancias utilizadas en los métodos. El solapamiento visible es compatible con la separación débil indicada por la silueta.</p>
+<p>Lectura del gráfico. Cada punto es un registro y su color indica el grupo. La cercanía describe posiciones similares en estas dos componentes. El plano omite 39,39 % de la variación, por lo que no muestra todas las distancias utilizadas en los métodos. El solapamiento visible es compatible con la separación débil indicada por la silueta.</p>
 </section>
 <section id="conclusiones" class="level2">
 <h2 class="anchored" data-anchor-id="conclusiones">8. Conclusiones</h2>
-<p>Se aplicaron los métodos de la clase a 259 registros de la base del grupo, utilizando edad, presión diastólica, número registrado de comorbilidades y urea. La selección evitó utilizar el identificador constante, las categorías caso/control, las complicaciones y otras variables con problemas de calidad pendientes de verificación.</p>
+<p>Se aplicaron los métodos de agrupamiento a 259 registros de la base del grupo, utilizando edad, presión diastólica, número registrado de comorbilidades y urea. La selección evitó utilizar el identificador constante, las categorías caso/control, las complicaciones y otras variables con problemas de calidad pendientes de verificación.</p>
 <p>La solución de cuatro grupos presentó la mayor silueta media entre las alternativas evaluadas, pero la ventaja frente a dos grupos fue pequeña y el codo no resultó inequívoco. K-means produjo grupos de 62, 80, 101 y 16 registros, con diferencias en edad, presión diastólica, conteo de comorbilidades y urea.</p>
 <p>Ward.D2 produjo una partición diferente e identificó una observación aislada. Esto, junto con los valores extremos y la baja silueta, muestra que los agrupamientos deben interpretarse con cautela. El plano PCA resumió el 60,61 % de la variación.</p>
 <p>Los resultados describen patrones de esta muestra y de las variables elegidas. No establecen pronósticos, tipos clínicos ni prevalencia poblacional, y requieren verificar las inconsistencias de registro antes de cualquier uso clínico.</p>
@@ -3168,8 +3167,8 @@ Available components:
 <section id="fuentes" class="level2">
 <h2 class="anchored" data-anchor-id="fuentes">9. Fuentes</h2>
 <ul>
-<li><strong>complicaciones_pie_diab.csv</strong>, base asignada al grupo 05 y conservada sin modificar valores.</li>
-<li><a href="https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2">Grabación del sábado 21 de noviembre de 2026</a>. Indicación sobre revisar y utilizar la base asignada: aproximadamente 00:41:09.</li>
+<li>complicaciones_pie_diab.csv, base asignada al grupo 05 y conservada sin modificar valores.</li>
+<li><a href="https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2">Grabación del sábado 21 de noviembre de 2026</a>.</li>
 <li><a href="https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/13_ml_pca_kmeans.qmd">Guía de la semana 13: métodos de agrupamiento</a>.</li>
 </ul>
 <!-- -->
@@ -3665,332 +3664,330 @@ Available components:
 <span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Objetivo y base del grupo</span></span>
 <span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a>El objetivo es identificar conjuntos de registros con características numéricas similares en la base **complicaciones_pie_diab.csv**, asignada al grupo 05. Se aplica la secuencia de la clase del sábado 21 de noviembre de 2026: preparación, estandarización, distancias, agrupamiento jerárquico, k-means y visualización mediante componentes principales.</span>
+<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a>El objetivo es identificar conjuntos de registros con características numéricas similares en la base complicaciones_pie_diab.csv, asignada al grupo 05. Se realizan la preparación y estandarización de los datos, el cálculo de distancias, el agrupamiento jerárquico, k-means y la visualización mediante componentes principales.</span>
 <span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a>En la grabación, aproximadamente en **00:41:09**, se indica revisar la base asignada y utilizarla cuando permita aplicar los procedimientos. En esta base se dispone de variables numéricas con las que es posible desarrollar el ejercicio.</span>
+<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a>El agrupamiento es exploratorio y no supervisado. La columna original <span class="in">`grupo`</span>, con categorías caso y control, no interviene en la formación de los clústeres. Los clústeres no reemplazan esas categorías ni constituyen diagnósticos. La selección de casos y controles tampoco permite interpretar sus proporciones como prevalencia poblacional.</span>
 <span id="cb20-40"><a href="#cb20-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-41"><a href="#cb20-41" aria-hidden="true" tabindex="-1"></a>El agrupamiento es exploratorio y no supervisado. La columna original <span class="in">`grupo`</span>, con categorías caso y control, **no interviene en la formación de los clústeres**. Los clústeres no reemplazan esas categorías ni constituyen diagnósticos. La selección de casos y controles tampoco permite interpretar sus proporciones como prevalencia poblacional.</span>
+<span id="cb20-41"><a href="#cb20-41" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. Importación y revisión de los datos</span></span>
 <span id="cb20-42"><a href="#cb20-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-43"><a href="#cb20-43" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. Importación y revisión de los datos</span></span>
-<span id="cb20-44"><a href="#cb20-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-47"><a href="#cb20-47" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-48"><a href="#cb20-48" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: preparacion</span></span>
-<span id="cb20-49"><a href="#cb20-49" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb20-50"><a href="#cb20-50" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
-<span id="cb20-51"><a href="#cb20-51" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cluster)</span>
-<span id="cb20-52"><a href="#cb20-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-53"><a href="#cb20-53" aria-hidden="true" tabindex="-1"></a>numero <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">digitos =</span> <span class="dv">2</span>) {</span>
-<span id="cb20-54"><a href="#cb20-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">formatC</span>(x, <span class="at">format =</span> <span class="st">&quot;f&quot;</span>, <span class="at">digits =</span> digitos,</span>
-<span id="cb20-55"><a href="#cb20-55" aria-hidden="true" tabindex="-1"></a>          <span class="at">decimal.mark =</span> <span class="st">&quot;,&quot;</span>, <span class="at">big.mark =</span> <span class="st">&quot; &quot;</span>)</span>
-<span id="cb20-56"><a href="#cb20-56" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-57"><a href="#cb20-57" aria-hidden="true" tabindex="-1"></a>porcentaje <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(<span class="fu">numero</span>(<span class="dv">100</span> <span class="sc">*</span> x), <span class="st">&quot; %&quot;</span>)</span>
-<span id="cb20-58"><a href="#cb20-58" aria-hidden="true" tabindex="-1"></a>paleta <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;1&quot;</span> <span class="ot">=</span> <span class="st">&quot;#246D9A&quot;</span>, <span class="st">&quot;2&quot;</span> <span class="ot">=</span> <span class="st">&quot;#B96019&quot;</span>,</span>
-<span id="cb20-59"><a href="#cb20-59" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;3&quot;</span> <span class="ot">=</span> <span class="st">&quot;#267B62&quot;</span>, <span class="st">&quot;4&quot;</span> <span class="ot">=</span> <span class="st">&quot;#8C5290&quot;</span>)</span>
-<span id="cb20-60"><a href="#cb20-60" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>))</span>
-<span id="cb20-61"><a href="#cb20-61" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb20-62"><a href="#cb20-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-65"><a href="#cb20-65" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-66"><a href="#cb20-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: importar-datos</span></span>
-<span id="cb20-67"><a href="#cb20-67" aria-hidden="true" tabindex="-1"></a>documento <span class="ot">&lt;-</span> knitr<span class="sc">::</span><span class="fu">current_input</span>(<span class="at">dir =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb20-68"><a href="#cb20-68" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(documento) <span class="sc">&amp;&amp;</span> <span class="fu">interactive</span>() <span class="sc">&amp;&amp;</span></span>
-<span id="cb20-69"><a href="#cb20-69" aria-hidden="true" tabindex="-1"></a>    <span class="fu">requireNamespace</span>(<span class="st">&quot;rstudioapi&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>) <span class="sc">&amp;&amp;</span></span>
-<span id="cb20-70"><a href="#cb20-70" aria-hidden="true" tabindex="-1"></a>    rstudioapi<span class="sc">::</span><span class="fu">isAvailable</span>()) {</span>
-<span id="cb20-71"><a href="#cb20-71" aria-hidden="true" tabindex="-1"></a>  documento <span class="ot">&lt;-</span> rstudioapi<span class="sc">::</span><span class="fu">getSourceEditorContext</span>()<span class="sc">$</span>path</span>
-<span id="cb20-72"><a href="#cb20-72" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-73"><a href="#cb20-73" aria-hidden="true" tabindex="-1"></a>ubicaciones <span class="ot">&lt;-</span> <span class="fu">getwd</span>()</span>
-<span id="cb20-74"><a href="#cb20-74" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">length</span>(documento) <span class="sc">==</span> <span class="dv">1</span>L <span class="sc">&amp;&amp;</span> <span class="fu">nzchar</span>(documento)) {</span>
-<span id="cb20-75"><a href="#cb20-75" aria-hidden="true" tabindex="-1"></a>  ubicaciones <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">c</span>(<span class="fu">dirname</span>(documento), ubicaciones))</span>
-<span id="cb20-76"><a href="#cb20-76" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-77"><a href="#cb20-77" aria-hidden="true" tabindex="-1"></a>subcarpetas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;data_para_estudiantes&quot;</span>)</span>
-<span id="cb20-78"><a href="#cb20-78" aria-hidden="true" tabindex="-1"></a>carpetas <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">unlist</span>(<span class="fu">lapply</span>(ubicaciones, <span class="cf">function</span>(d) {</span>
-<span id="cb20-79"><a href="#cb20-79" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(d, <span class="fu">file.path</span>(d, subcarpetas),</span>
-<span id="cb20-80"><a href="#cb20-80" aria-hidden="true" tabindex="-1"></a>    <span class="fu">file.path</span>(<span class="fu">dirname</span>(d), subcarpetas))</span>
-<span id="cb20-81"><a href="#cb20-81" aria-hidden="true" tabindex="-1"></a>})))</span>
-<span id="cb20-82"><a href="#cb20-82" aria-hidden="true" tabindex="-1"></a>rutas <span class="ot">&lt;-</span> <span class="fu">file.path</span>(carpetas, <span class="st">&quot;complicaciones_pie_diab.csv&quot;</span>)</span>
-<span id="cb20-83"><a href="#cb20-83" aria-hidden="true" tabindex="-1"></a>disponibles <span class="ot">&lt;-</span> rutas[<span class="fu">file.exists</span>(rutas)]</span>
-<span id="cb20-84"><a href="#cb20-84" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(disponibles)) {</span>
-<span id="cb20-85"><a href="#cb20-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;Coloca complicaciones_pie_diab.csv junto a este QMD.&quot;</span>)</span>
-<span id="cb20-86"><a href="#cb20-86" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-87"><a href="#cb20-87" aria-hidden="true" tabindex="-1"></a>pie <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(disponibles[<span class="dv">1</span>], <span class="at">fileEncoding =</span> <span class="st">&quot;UTF-8&quot;</span>,</span>
-<span id="cb20-88"><a href="#cb20-88" aria-hidden="true" tabindex="-1"></a>                <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">&quot;&quot;</span>, <span class="st">&quot;NA&quot;</span>),</span>
-<span id="cb20-89"><a href="#cb20-89" aria-hidden="true" tabindex="-1"></a>                <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb20-90"><a href="#cb20-90" aria-hidden="true" tabindex="-1"></a>revision <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb20-91"><a href="#cb20-91" aria-hidden="true" tabindex="-1"></a>  <span class="at">Aspecto =</span> <span class="fu">c</span>(<span class="st">&quot;Registros originales&quot;</span>, <span class="st">&quot;Columnas originales&quot;</span>,</span>
-<span id="cb20-92"><a href="#cb20-92" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;Filas completamente idénticas&quot;</span>,</span>
-<span id="cb20-93"><a href="#cb20-93" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;Valores distintos en la columna id&quot;</span>),</span>
-<span id="cb20-94"><a href="#cb20-94" aria-hidden="true" tabindex="-1"></a>  <span class="at">Resultado =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(pie), <span class="fu">ncol</span>(pie), <span class="fu">sum</span>(<span class="fu">duplicated</span>(pie)),</span>
-<span id="cb20-95"><a href="#cb20-95" aria-hidden="true" tabindex="-1"></a>                <span class="fu">length</span>(<span class="fu">unique</span>(pie<span class="sc">$</span>id)))</span>
-<span id="cb20-96"><a href="#cb20-96" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb20-97"><a href="#cb20-97" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(revision, <span class="at">caption =</span> <span class="st">&quot;Revisión inicial de la base&quot;</span>)</span>
-<span id="cb20-98"><a href="#cb20-98" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-45"><a href="#cb20-45" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-46"><a href="#cb20-46" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: preparacion</span></span>
+<span id="cb20-47"><a href="#cb20-47" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb20-48"><a href="#cb20-48" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb20-49"><a href="#cb20-49" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cluster)</span>
+<span id="cb20-50"><a href="#cb20-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-51"><a href="#cb20-51" aria-hidden="true" tabindex="-1"></a>numero <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">digitos =</span> <span class="dv">2</span>) {</span>
+<span id="cb20-52"><a href="#cb20-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">formatC</span>(x, <span class="at">format =</span> <span class="st">&quot;f&quot;</span>, <span class="at">digits =</span> digitos,</span>
+<span id="cb20-53"><a href="#cb20-53" aria-hidden="true" tabindex="-1"></a>          <span class="at">decimal.mark =</span> <span class="st">&quot;,&quot;</span>, <span class="at">big.mark =</span> <span class="st">&quot; &quot;</span>)</span>
+<span id="cb20-54"><a href="#cb20-54" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb20-55"><a href="#cb20-55" aria-hidden="true" tabindex="-1"></a>porcentaje <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(<span class="fu">numero</span>(<span class="dv">100</span> <span class="sc">*</span> x), <span class="st">&quot; %&quot;</span>)</span>
+<span id="cb20-56"><a href="#cb20-56" aria-hidden="true" tabindex="-1"></a>paleta <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;1&quot;</span> <span class="ot">=</span> <span class="st">&quot;#246D9A&quot;</span>, <span class="st">&quot;2&quot;</span> <span class="ot">=</span> <span class="st">&quot;#B96019&quot;</span>,</span>
+<span id="cb20-57"><a href="#cb20-57" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;3&quot;</span> <span class="ot">=</span> <span class="st">&quot;#267B62&quot;</span>, <span class="st">&quot;4&quot;</span> <span class="ot">=</span> <span class="st">&quot;#8C5290&quot;</span>)</span>
+<span id="cb20-58"><a href="#cb20-58" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>))</span>
+<span id="cb20-59"><a href="#cb20-59" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-60"><a href="#cb20-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-63"><a href="#cb20-63" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-64"><a href="#cb20-64" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: importar-datos</span></span>
+<span id="cb20-65"><a href="#cb20-65" aria-hidden="true" tabindex="-1"></a>documento <span class="ot">&lt;-</span> knitr<span class="sc">::</span><span class="fu">current_input</span>(<span class="at">dir =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb20-66"><a href="#cb20-66" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(documento) <span class="sc">&amp;&amp;</span> <span class="fu">interactive</span>() <span class="sc">&amp;&amp;</span></span>
+<span id="cb20-67"><a href="#cb20-67" aria-hidden="true" tabindex="-1"></a>    <span class="fu">requireNamespace</span>(<span class="st">&quot;rstudioapi&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>) <span class="sc">&amp;&amp;</span></span>
+<span id="cb20-68"><a href="#cb20-68" aria-hidden="true" tabindex="-1"></a>    rstudioapi<span class="sc">::</span><span class="fu">isAvailable</span>()) {</span>
+<span id="cb20-69"><a href="#cb20-69" aria-hidden="true" tabindex="-1"></a>  documento <span class="ot">&lt;-</span> rstudioapi<span class="sc">::</span><span class="fu">getSourceEditorContext</span>()<span class="sc">$</span>path</span>
+<span id="cb20-70"><a href="#cb20-70" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb20-71"><a href="#cb20-71" aria-hidden="true" tabindex="-1"></a>ubicaciones <span class="ot">&lt;-</span> <span class="fu">getwd</span>()</span>
+<span id="cb20-72"><a href="#cb20-72" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">length</span>(documento) <span class="sc">==</span> <span class="dv">1</span>L <span class="sc">&amp;&amp;</span> <span class="fu">nzchar</span>(documento)) {</span>
+<span id="cb20-73"><a href="#cb20-73" aria-hidden="true" tabindex="-1"></a>  ubicaciones <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">c</span>(<span class="fu">dirname</span>(documento), ubicaciones))</span>
+<span id="cb20-74"><a href="#cb20-74" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb20-75"><a href="#cb20-75" aria-hidden="true" tabindex="-1"></a>subcarpetas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;data&quot;</span>, <span class="st">&quot;data_para_estudiantes&quot;</span>)</span>
+<span id="cb20-76"><a href="#cb20-76" aria-hidden="true" tabindex="-1"></a>carpetas <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">unlist</span>(<span class="fu">lapply</span>(ubicaciones, <span class="cf">function</span>(d) {</span>
+<span id="cb20-77"><a href="#cb20-77" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(d, <span class="fu">file.path</span>(d, subcarpetas),</span>
+<span id="cb20-78"><a href="#cb20-78" aria-hidden="true" tabindex="-1"></a>    <span class="fu">file.path</span>(<span class="fu">dirname</span>(d), subcarpetas))</span>
+<span id="cb20-79"><a href="#cb20-79" aria-hidden="true" tabindex="-1"></a>})))</span>
+<span id="cb20-80"><a href="#cb20-80" aria-hidden="true" tabindex="-1"></a>rutas <span class="ot">&lt;-</span> <span class="fu">file.path</span>(carpetas, <span class="st">&quot;complicaciones_pie_diab.csv&quot;</span>)</span>
+<span id="cb20-81"><a href="#cb20-81" aria-hidden="true" tabindex="-1"></a>disponibles <span class="ot">&lt;-</span> rutas[<span class="fu">file.exists</span>(rutas)]</span>
+<span id="cb20-82"><a href="#cb20-82" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(disponibles)) {</span>
+<span id="cb20-83"><a href="#cb20-83" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;Coloca complicaciones_pie_diab.csv junto a este QMD.&quot;</span>)</span>
+<span id="cb20-84"><a href="#cb20-84" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb20-85"><a href="#cb20-85" aria-hidden="true" tabindex="-1"></a>pie <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(disponibles[<span class="dv">1</span>], <span class="at">fileEncoding =</span> <span class="st">&quot;UTF-8&quot;</span>,</span>
+<span id="cb20-86"><a href="#cb20-86" aria-hidden="true" tabindex="-1"></a>                <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">&quot;&quot;</span>, <span class="st">&quot;NA&quot;</span>),</span>
+<span id="cb20-87"><a href="#cb20-87" aria-hidden="true" tabindex="-1"></a>                <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb20-88"><a href="#cb20-88" aria-hidden="true" tabindex="-1"></a>revision <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb20-89"><a href="#cb20-89" aria-hidden="true" tabindex="-1"></a>  <span class="at">Aspecto =</span> <span class="fu">c</span>(<span class="st">&quot;Registros originales&quot;</span>, <span class="st">&quot;Columnas originales&quot;</span>,</span>
+<span id="cb20-90"><a href="#cb20-90" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;Filas completamente idénticas&quot;</span>,</span>
+<span id="cb20-91"><a href="#cb20-91" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;Valores distintos en la columna id&quot;</span>),</span>
+<span id="cb20-92"><a href="#cb20-92" aria-hidden="true" tabindex="-1"></a>  <span class="at">Resultado =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(pie), <span class="fu">ncol</span>(pie), <span class="fu">sum</span>(<span class="fu">duplicated</span>(pie)),</span>
+<span id="cb20-93"><a href="#cb20-93" aria-hidden="true" tabindex="-1"></a>                <span class="fu">length</span>(<span class="fu">unique</span>(pie<span class="sc">$</span>id)))</span>
+<span id="cb20-94"><a href="#cb20-94" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-95"><a href="#cb20-95" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(revision, <span class="at">caption =</span> <span class="st">&quot;Revisión inicial de la base&quot;</span>)</span>
+<span id="cb20-96"><a href="#cb20-96" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-97"><a href="#cb20-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-98"><a href="#cb20-98" aria-hidden="true" tabindex="-1"></a>La base contiene <span class="in">`r nrow(pie)`</span> registros y <span class="in">`r ncol(pie)`</span> columnas. La columna <span class="in">`id`</span> tiene el mismo valor en todos los registros, por lo que no se utiliza como identificador individual ni como variable del análisis. Se conserva el número de fila original para reconocer cada registro.</span>
 <span id="cb20-99"><a href="#cb20-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-100"><a href="#cb20-100" aria-hidden="true" tabindex="-1"></a>La base contiene <span class="in">`r nrow(pie)`</span> registros y <span class="in">`r ncol(pie)`</span> columnas. La columna <span class="in">`id`</span> tiene el mismo valor en todos los registros, por lo que no se utiliza como identificador individual ni como variable del análisis. Se conserva el número de fila original para reconocer cada registro.</span>
+<span id="cb20-100"><a href="#cb20-100" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.1. Selección de las variables numéricas</span></span>
 <span id="cb20-101"><a href="#cb20-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-102"><a href="#cb20-102" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.1. Selección de las variables numéricas</span></span>
+<span id="cb20-102"><a href="#cb20-102" aria-hidden="true" tabindex="-1"></a>Se utilizan edad, presión arterial diastólica, número registrado de comorbilidades y urea. El número de comorbilidades es un conteo, no un código de categorías.</span>
 <span id="cb20-103"><a href="#cb20-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-104"><a href="#cb20-104" aria-hidden="true" tabindex="-1"></a>Se utilizan **edad, presión arterial diastólica, número registrado de comorbilidades y urea**. El número de comorbilidades es un conteo, no un código de categorías.</span>
+<span id="cb20-104"><a href="#cb20-104" aria-hidden="true" tabindex="-1"></a>Se omiten del agrupamiento las categorías clínicas, las complicaciones y el grupo caso/control. También se omiten variables que requieren una revisión adicional de calidad: por ejemplo, existe una presión sistólica de 15 junto a una diastólica de 66, y un IMC de 3. No se sustituyen esos valores por cifras supuestas ni se eliminan sus filas por ese motivo; simplemente esas variables no forman parte de la matriz elegida.</span>
 <span id="cb20-105"><a href="#cb20-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-106"><a href="#cb20-106" aria-hidden="true" tabindex="-1"></a>Se omiten del agrupamiento las categorías clínicas, las complicaciones y el grupo caso/control. También se omiten variables que requieren una revisión adicional de calidad: por ejemplo, existe una presión sistólica de 15 junto a una diastólica de 66, y un IMC de 3. No se sustituyen esos valores por cifras supuestas ni se eliminan sus filas por ese motivo; simplemente esas variables no forman parte de la matriz elegida.</span>
+<span id="cb20-106"><a href="#cb20-106" aria-hidden="true" tabindex="-1"></a>Hay una limitación adicional: en ocho registros aparece <span class="in">`comorbilidades = &quot;No&quot;`</span> junto con un conteo positivo. Se conserva <span class="in">`num_comorbilidades`</span> tal como fue registrado, sin reconstruirlo a partir de otras columnas. Por ello, su interpretación se refiere al conteo registrado y los resultados son provisionales respecto a la calidad de esa medición.</span>
 <span id="cb20-107"><a href="#cb20-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-108"><a href="#cb20-108" aria-hidden="true" tabindex="-1"></a>Hay una limitación adicional: en ocho registros aparece <span class="in">`comorbilidades = &quot;No&quot;`</span> junto con un conteo positivo. Se conserva <span class="in">`num_comorbilidades`</span> tal como fue registrado, sin reconstruirlo a partir de otras columnas. Por ello, su interpretación se refiere al **conteo registrado** y los resultados son provisionales respecto a la calidad de esa medición.</span>
-<span id="cb20-109"><a href="#cb20-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-112"><a href="#cb20-112" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-113"><a href="#cb20-113" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: seleccion-y-faltantes</span></span>
-<span id="cb20-114"><a href="#cb20-114" aria-hidden="true" tabindex="-1"></a>variables <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;edad&quot;</span>, <span class="st">&quot;presión_arterial_diastólica&quot;</span>,</span>
-<span id="cb20-115"><a href="#cb20-115" aria-hidden="true" tabindex="-1"></a>               <span class="st">&quot;num_comorbilidades&quot;</span>, <span class="st">&quot;urea&quot;</span>)</span>
-<span id="cb20-116"><a href="#cb20-116" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(variables <span class="sc">%in%</span> <span class="fu">names</span>(pie)))</span>
-<span id="cb20-117"><a href="#cb20-117" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">vapply</span>(pie[variables], is.numeric, <span class="fu">logical</span>(<span class="dv">1</span>))))</span>
-<span id="cb20-118"><a href="#cb20-118" aria-hidden="true" tabindex="-1"></a>tabla_faltantes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb20-119"><a href="#cb20-119" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">c</span>(<span class="st">&quot;Edad&quot;</span>, <span class="st">&quot;Presión arterial diastólica&quot;</span>,</span>
-<span id="cb20-120"><a href="#cb20-120" aria-hidden="true" tabindex="-1"></a>               <span class="st">&quot;Número registrado de comorbilidades&quot;</span>, <span class="st">&quot;Urea&quot;</span>),</span>
-<span id="cb20-121"><a href="#cb20-121" aria-hidden="true" tabindex="-1"></a>  <span class="at">Faltantes =</span> <span class="fu">colSums</span>(<span class="fu">is.na</span>(pie[variables]))</span>
-<span id="cb20-122"><a href="#cb20-122" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb20-123"><a href="#cb20-123" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_faltantes, <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb20-124"><a href="#cb20-124" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Valores faltantes en las variables seleccionadas&quot;</span>)</span>
-<span id="cb20-125"><a href="#cb20-125" aria-hidden="true" tabindex="-1"></a>incluidos <span class="ot">&lt;-</span> <span class="fu">complete.cases</span>(pie[variables])</span>
-<span id="cb20-126"><a href="#cb20-126" aria-hidden="true" tabindex="-1"></a>analisis <span class="ot">&lt;-</span> pie[incluidos, variables, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
-<span id="cb20-127"><a href="#cb20-127" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(analisis) <span class="ot">&lt;-</span> <span class="fu">which</span>(incluidos)</span>
-<span id="cb20-128"><a href="#cb20-128" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.finite</span>(<span class="fu">as.matrix</span>(analisis))))</span>
-<span id="cb20-129"><a href="#cb20-129" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">vapply</span>(analisis, sd, <span class="fu">numeric</span>(<span class="dv">1</span>)) <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
-<span id="cb20-130"><a href="#cb20-130" aria-hidden="true" tabindex="-1"></a>flujo <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb20-131"><a href="#cb20-131" aria-hidden="true" tabindex="-1"></a>  <span class="at">Situacion =</span> <span class="fu">c</span>(<span class="st">&quot;Registros originales&quot;</span>,</span>
-<span id="cb20-132"><a href="#cb20-132" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;Excluidos del análisis por datos faltantes&quot;</span>,</span>
-<span id="cb20-133"><a href="#cb20-133" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;Incluidos en ambos métodos&quot;</span>),</span>
-<span id="cb20-134"><a href="#cb20-134" aria-hidden="true" tabindex="-1"></a>  <span class="at">Registros =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(pie), <span class="fu">sum</span>(<span class="sc">!</span>incluidos), <span class="fu">nrow</span>(analisis))</span>
-<span id="cb20-135"><a href="#cb20-135" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb20-136"><a href="#cb20-136" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(flujo, <span class="at">caption =</span> <span class="st">&quot;Selección de la muestra analítica&quot;</span>)</span>
-<span id="cb20-137"><a href="#cb20-137" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-110"><a href="#cb20-110" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-111"><a href="#cb20-111" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: seleccion-y-faltantes</span></span>
+<span id="cb20-112"><a href="#cb20-112" aria-hidden="true" tabindex="-1"></a>variables <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;edad&quot;</span>, <span class="st">&quot;presión_arterial_diastólica&quot;</span>,</span>
+<span id="cb20-113"><a href="#cb20-113" aria-hidden="true" tabindex="-1"></a>               <span class="st">&quot;num_comorbilidades&quot;</span>, <span class="st">&quot;urea&quot;</span>)</span>
+<span id="cb20-114"><a href="#cb20-114" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(variables <span class="sc">%in%</span> <span class="fu">names</span>(pie)))</span>
+<span id="cb20-115"><a href="#cb20-115" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">vapply</span>(pie[variables], is.numeric, <span class="fu">logical</span>(<span class="dv">1</span>))))</span>
+<span id="cb20-116"><a href="#cb20-116" aria-hidden="true" tabindex="-1"></a>tabla_faltantes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb20-117"><a href="#cb20-117" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">c</span>(<span class="st">&quot;Edad&quot;</span>, <span class="st">&quot;Presión arterial diastólica&quot;</span>,</span>
+<span id="cb20-118"><a href="#cb20-118" aria-hidden="true" tabindex="-1"></a>               <span class="st">&quot;Número registrado de comorbilidades&quot;</span>, <span class="st">&quot;Urea&quot;</span>),</span>
+<span id="cb20-119"><a href="#cb20-119" aria-hidden="true" tabindex="-1"></a>  <span class="at">Faltantes =</span> <span class="fu">colSums</span>(<span class="fu">is.na</span>(pie[variables]))</span>
+<span id="cb20-120"><a href="#cb20-120" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-121"><a href="#cb20-121" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_faltantes, <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb20-122"><a href="#cb20-122" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Valores faltantes en las variables seleccionadas&quot;</span>)</span>
+<span id="cb20-123"><a href="#cb20-123" aria-hidden="true" tabindex="-1"></a>incluidos <span class="ot">&lt;-</span> <span class="fu">complete.cases</span>(pie[variables])</span>
+<span id="cb20-124"><a href="#cb20-124" aria-hidden="true" tabindex="-1"></a>analisis <span class="ot">&lt;-</span> pie[incluidos, variables, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb20-125"><a href="#cb20-125" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(analisis) <span class="ot">&lt;-</span> <span class="fu">which</span>(incluidos)</span>
+<span id="cb20-126"><a href="#cb20-126" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.finite</span>(<span class="fu">as.matrix</span>(analisis))))</span>
+<span id="cb20-127"><a href="#cb20-127" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">vapply</span>(analisis, sd, <span class="fu">numeric</span>(<span class="dv">1</span>)) <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb20-128"><a href="#cb20-128" aria-hidden="true" tabindex="-1"></a>flujo <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb20-129"><a href="#cb20-129" aria-hidden="true" tabindex="-1"></a>  <span class="at">Situacion =</span> <span class="fu">c</span>(<span class="st">&quot;Registros originales&quot;</span>,</span>
+<span id="cb20-130"><a href="#cb20-130" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;Excluidos del análisis por datos faltantes&quot;</span>,</span>
+<span id="cb20-131"><a href="#cb20-131" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;Incluidos en ambos métodos&quot;</span>),</span>
+<span id="cb20-132"><a href="#cb20-132" aria-hidden="true" tabindex="-1"></a>  <span class="at">Registros =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(pie), <span class="fu">sum</span>(<span class="sc">!</span>incluidos), <span class="fu">nrow</span>(analisis))</span>
+<span id="cb20-133"><a href="#cb20-133" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-134"><a href="#cb20-134" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(flujo, <span class="at">caption =</span> <span class="st">&quot;Selección de la muestra analítica&quot;</span>)</span>
+<span id="cb20-135"><a href="#cb20-135" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-136"><a href="#cb20-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-137"><a href="#cb20-137" aria-hidden="true" tabindex="-1"></a>Interpretación. Se analizan <span class="in">`r nrow(analisis)`</span> de <span class="in">`r nrow(pie)`</span> registros. Se excluyen únicamente <span class="in">`r sum(!incluidos)`</span> registros porque no tienen urea registrada. No se reemplazan faltantes por cero. Ambos métodos utilizan exactamente las mismas filas y variables.</span>
 <span id="cb20-138"><a href="#cb20-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-139"><a href="#cb20-139" aria-hidden="true" tabindex="-1"></a>**Interpretación.** Se analizan **`r nrow(analisis)` de `r nrow(pie)` registros**. Se excluyen únicamente <span class="in">`r sum(!incluidos)`</span> registros porque no tienen urea registrada. No se reemplazan faltantes por cero. Ambos métodos utilizan exactamente las mismas filas y variables.</span>
+<span id="cb20-139"><a href="#cb20-139" aria-hidden="true" tabindex="-1"></a>La urea observada va de <span class="in">`r numero(min(analisis$urea))`</span> a <span class="in">`r numero(max(analisis$urea))`</span> en la escala del archivo. Se conserva ese rango sin recortar valores extremos. Como el CSV no documenta la unidad de urea, se presentan sus valores registrados sin asignarle una unidad no verificada.</span>
 <span id="cb20-140"><a href="#cb20-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-141"><a href="#cb20-141" aria-hidden="true" tabindex="-1"></a>La urea observada va de <span class="in">`r numero(min(analisis$urea))`</span> a <span class="in">`r numero(max(analisis$urea))`</span> en la escala del archivo. Se conserva ese rango sin recortar valores extremos. Como el CSV no documenta la unidad de urea, se presentan sus valores registrados sin asignarle una unidad no verificada.</span>
+<span id="cb20-141"><a href="#cb20-141" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. Estandarización y cálculo de distancias</span></span>
 <span id="cb20-142"><a href="#cb20-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-143"><a href="#cb20-143" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. Estandarización y cálculo de distancias</span></span>
+<span id="cb20-143"><a href="#cb20-143" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.1. Estandarización</span></span>
 <span id="cb20-144"><a href="#cb20-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-145"><a href="#cb20-145" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.1. Estandarización</span></span>
+<span id="cb20-145"><a href="#cb20-145" aria-hidden="true" tabindex="-1"></a>Las variables tienen escalas distintas. Antes de combinarlas, se resta a cada medición la media de su variable y se divide entre la desviación estándar muestral:</span>
 <span id="cb20-146"><a href="#cb20-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-147"><a href="#cb20-147" aria-hidden="true" tabindex="-1"></a>Las variables tienen escalas distintas. Antes de combinarlas, se resta a cada medición la media de su variable y se divide entre la desviación estándar muestral:</span>
-<span id="cb20-148"><a href="#cb20-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-147"><a href="#cb20-147" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb20-148"><a href="#cb20-148" aria-hidden="true" tabindex="-1"></a>z_{ij} = \frac{x_{ij} - \bar{x}_{j}}{s_j}.</span>
 <span id="cb20-149"><a href="#cb20-149" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb20-150"><a href="#cb20-150" aria-hidden="true" tabindex="-1"></a>z_{ij} = \frac{x_{ij} - \bar{x}_{j}}{s_j}.</span>
-<span id="cb20-151"><a href="#cb20-151" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb20-150"><a href="#cb20-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-151"><a href="#cb20-151" aria-hidden="true" tabindex="-1"></a>La transformación genera columnas con media cero y desviación estándar uno. Una medición estandarizada de 1 está una desviación estándar por encima de la media de su variable. El escalamiento evita que las unidades originales determinen directamente las distancias, aunque no elimina la influencia de valores extremos. <span class="co">[</span><span class="ot">Documentación de `scale()`</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/base/html/scale.html)</span>.</span>
 <span id="cb20-152"><a href="#cb20-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-153"><a href="#cb20-153" aria-hidden="true" tabindex="-1"></a>La transformación genera columnas con media cero y desviación estándar uno. Una medición estandarizada de 1 está una desviación estándar por encima de la media de su variable. El escalamiento evita que las unidades originales determinen directamente las distancias, aunque no elimina la influencia de valores extremos. <span class="co">[</span><span class="ot">Documentación de `scale()`</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/base/html/scale.html)</span>.</span>
-<span id="cb20-154"><a href="#cb20-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-157"><a href="#cb20-157" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-158"><a href="#cb20-158" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: estandarizacion</span></span>
-<span id="cb20-159"><a href="#cb20-159" aria-hidden="true" tabindex="-1"></a>datos_escalados <span class="ot">&lt;-</span> <span class="fu">scale</span>(analisis)</span>
-<span id="cb20-160"><a href="#cb20-160" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(analisis), <span class="at">digits =</span> <span class="dv">2</span>,</span>
-<span id="cb20-161"><a href="#cb20-161" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Edad&quot;</span>, <span class="st">&quot;Diastólica&quot;</span>, <span class="st">&quot;N.º comorbilidades&quot;</span>, <span class="st">&quot;Urea&quot;</span>),</span>
-<span id="cb20-162"><a href="#cb20-162" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Primeros seis registros antes de estandarizar&quot;</span>)</span>
-<span id="cb20-163"><a href="#cb20-163" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(datos_escalados), <span class="at">digits =</span> <span class="dv">2</span>,</span>
-<span id="cb20-164"><a href="#cb20-164" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Edad&quot;</span>, <span class="st">&quot;Diastólica&quot;</span>, <span class="st">&quot;N.º comorbilidades&quot;</span>, <span class="st">&quot;Urea&quot;</span>),</span>
-<span id="cb20-165"><a href="#cb20-165" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Los mismos registros después de estandarizar&quot;</span>)</span>
-<span id="cb20-166"><a href="#cb20-166" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-155"><a href="#cb20-155" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-156"><a href="#cb20-156" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: estandarizacion</span></span>
+<span id="cb20-157"><a href="#cb20-157" aria-hidden="true" tabindex="-1"></a>datos_escalados <span class="ot">&lt;-</span> <span class="fu">scale</span>(analisis)</span>
+<span id="cb20-158"><a href="#cb20-158" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(analisis), <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb20-159"><a href="#cb20-159" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Edad&quot;</span>, <span class="st">&quot;Diastólica&quot;</span>, <span class="st">&quot;N.º comorbilidades&quot;</span>, <span class="st">&quot;Urea&quot;</span>),</span>
+<span id="cb20-160"><a href="#cb20-160" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Primeros seis registros antes de estandarizar&quot;</span>)</span>
+<span id="cb20-161"><a href="#cb20-161" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(datos_escalados), <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb20-162"><a href="#cb20-162" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Edad&quot;</span>, <span class="st">&quot;Diastólica&quot;</span>, <span class="st">&quot;N.º comorbilidades&quot;</span>, <span class="st">&quot;Urea&quot;</span>),</span>
+<span id="cb20-163"><a href="#cb20-163" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Los mismos registros después de estandarizar&quot;</span>)</span>
+<span id="cb20-164"><a href="#cb20-164" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-165"><a href="#cb20-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-166"><a href="#cb20-166" aria-hidden="true" tabindex="-1"></a>Los números de fila permiten relacionar ambos cuadros. El primero conserva la escala original y el segundo muestra posiciones relativas respecto a las medias de la muestra analítica.</span>
 <span id="cb20-167"><a href="#cb20-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-168"><a href="#cb20-168" aria-hidden="true" tabindex="-1"></a>Los números de fila permiten relacionar ambos cuadros. El primero conserva la escala original y el segundo muestra posiciones relativas respecto a las medias de la muestra analítica.</span>
+<span id="cb20-168"><a href="#cb20-168" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.2. Distancia euclidiana</span></span>
 <span id="cb20-169"><a href="#cb20-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-170"><a href="#cb20-170" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.2. Distancia euclidiana</span></span>
-<span id="cb20-171"><a href="#cb20-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-174"><a href="#cb20-174" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-175"><a href="#cb20-175" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: distancias</span></span>
-<span id="cb20-176"><a href="#cb20-176" aria-hidden="true" tabindex="-1"></a>distancias <span class="ot">&lt;-</span> <span class="fu">dist</span>(datos_escalados, <span class="at">method =</span> <span class="st">&quot;euclidean&quot;</span>)</span>
-<span id="cb20-177"><a href="#cb20-177" aria-hidden="true" tabindex="-1"></a>matriz_distancias <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(distancias)</span>
-<span id="cb20-178"><a href="#cb20-178" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(matriz_distancias[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], <span class="at">digits =</span> <span class="dv">2</span>,</span>
-<span id="cb20-179"><a href="#cb20-179" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Distancias entre los primeros cinco registros analizados&quot;</span>)</span>
-<span id="cb20-180"><a href="#cb20-180" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-172"><a href="#cb20-172" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-173"><a href="#cb20-173" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: distancias</span></span>
+<span id="cb20-174"><a href="#cb20-174" aria-hidden="true" tabindex="-1"></a>distancias <span class="ot">&lt;-</span> <span class="fu">dist</span>(datos_escalados, <span class="at">method =</span> <span class="st">&quot;euclidean&quot;</span>)</span>
+<span id="cb20-175"><a href="#cb20-175" aria-hidden="true" tabindex="-1"></a>matriz_distancias <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(distancias)</span>
+<span id="cb20-176"><a href="#cb20-176" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(matriz_distancias[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>], <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb20-177"><a href="#cb20-177" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Distancias entre los primeros cinco registros analizados&quot;</span>)</span>
+<span id="cb20-178"><a href="#cb20-178" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-179"><a href="#cb20-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-180"><a href="#cb20-180" aria-hidden="true" tabindex="-1"></a>Una distancia pequeña representa mayor similitud conjunta en las cuatro variables. La diagonal es cero porque compara cada registro consigo mismo y la matriz es simétrica. Se calculan <span class="in">`r length(distancias)`</span> distancias entre pares distintos. La distancia expresa similitud numérica, no una escala de gravedad clínica.</span>
 <span id="cb20-181"><a href="#cb20-181" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-182"><a href="#cb20-182" aria-hidden="true" tabindex="-1"></a>Una distancia pequeña representa mayor similitud conjunta en las cuatro variables. La diagonal es cero porque compara cada registro consigo mismo y la matriz es simétrica. Se calculan <span class="in">`r length(distancias)`</span> distancias entre pares distintos. La distancia expresa similitud numérica, no una escala de gravedad clínica.</span>
+<span id="cb20-182"><a href="#cb20-182" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Elección del número de grupos</span></span>
 <span id="cb20-183"><a href="#cb20-183" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-184"><a href="#cb20-184" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Elección del número de grupos</span></span>
+<span id="cb20-184"><a href="#cb20-184" aria-hidden="true" tabindex="-1"></a>Se calcula k-means con uno a ocho grupos y se obtiene la WSS, suma de cuadrados de las distancias de cada registro al centro de su grupo. El método del codo busca un punto después del cual añadir grupos reduce poco esa dispersión.</span>
 <span id="cb20-185"><a href="#cb20-185" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-186"><a href="#cb20-186" aria-hidden="true" tabindex="-1"></a>Se calcula k-means con uno a ocho grupos y se obtiene la **WSS**, suma de cuadrados de las distancias de cada registro al centro de su grupo. El método del codo busca un punto después del cual añadir grupos reduce poco esa dispersión.</span>
+<span id="cb20-186"><a href="#cb20-186" aria-hidden="true" tabindex="-1"></a>Como apoyo se calcula la silueta media. Valores próximos a 1 indican mayor separación; próximos a 0 indican solapamiento; valores negativos corresponden a registros que, en promedio, están más cerca de otro grupo. No se calcula silueta para k = 1, por eso esa celda aparece como NA. <span class="co">[</span><span class="ot">Documentación de `silhouette()`</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/silhouette.html)</span>.</span>
 <span id="cb20-187"><a href="#cb20-187" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-188"><a href="#cb20-188" aria-hidden="true" tabindex="-1"></a>Como apoyo se calcula la **silueta media**. Valores próximos a 1 indican mayor separación; próximos a 0 indican solapamiento; valores negativos corresponden a registros que, en promedio, están más cerca de otro grupo. No se calcula silueta para k = 1, por eso esa celda aparece como NA. <span class="co">[</span><span class="ot">Documentación de `silhouette()`</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/silhouette.html)</span>.</span>
-<span id="cb20-189"><a href="#cb20-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-192"><a href="#cb20-192" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-193"><a href="#cb20-193" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: evaluar-k</span></span>
-<span id="cb20-194"><a href="#cb20-194" aria-hidden="true" tabindex="-1"></a>modelos <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, <span class="cf">function</span>(k) {</span>
-<span id="cb20-195"><a href="#cb20-195" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb20-196"><a href="#cb20-196" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kmeans</span>(datos_escalados, <span class="at">centers =</span> k, <span class="at">nstart =</span> <span class="dv">25</span>, <span class="at">iter.max =</span> <span class="dv">100</span>)</span>
-<span id="cb20-197"><a href="#cb20-197" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb20-198"><a href="#cb20-198" aria-hidden="true" tabindex="-1"></a>wss <span class="ot">&lt;-</span> <span class="fu">vapply</span>(modelos, <span class="cf">function</span>(m) m<span class="sc">$</span>tot.withinss, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb20-199"><a href="#cb20-199" aria-hidden="true" tabindex="-1"></a>siluetas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_real_</span>, <span class="fu">vapply</span>(modelos[<span class="dv">2</span><span class="sc">:</span><span class="dv">8</span>], <span class="cf">function</span>(m) {</span>
-<span id="cb20-200"><a href="#cb20-200" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(cluster<span class="sc">::</span><span class="fu">silhouette</span>(m<span class="sc">$</span>cluster, distancias)[, <span class="st">&quot;sil_width&quot;</span>])</span>
-<span id="cb20-201"><a href="#cb20-201" aria-hidden="true" tabindex="-1"></a>}, <span class="fu">numeric</span>(<span class="dv">1</span>)))</span>
-<span id="cb20-202"><a href="#cb20-202" aria-hidden="true" tabindex="-1"></a>evaluacion <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">k =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, <span class="at">WSS =</span> wss, <span class="at">Silueta_media =</span> siluetas)</span>
-<span id="cb20-203"><a href="#cb20-203" aria-hidden="true" tabindex="-1"></a>k_elegido <span class="ot">&lt;-</span> evaluacion<span class="sc">$</span>k[<span class="fu">which.max</span>(evaluacion<span class="sc">$</span>Silueta_media)]</span>
-<span id="cb20-204"><a href="#cb20-204" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(evaluacion, <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">3</span>),</span>
-<span id="cb20-205"><a href="#cb20-205" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Comparación de soluciones de uno a ocho grupos&quot;</span>)</span>
-<span id="cb20-206"><a href="#cb20-206" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb20-207"><a href="#cb20-207" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-210"><a href="#cb20-210" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-211"><a href="#cb20-211" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: grafico-codo</span></span>
-<span id="cb20-212"><a href="#cb20-212" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Curva del codo. La línea discontinua señala la solución seleccionada.&quot;</span></span>
-<span id="cb20-213"><a href="#cb20-213" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(evaluacion, <span class="fu">aes</span>(k, WSS)) <span class="sc">+</span></span>
-<span id="cb20-214"><a href="#cb20-214" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">&quot;#246D9A&quot;</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb20-215"><a href="#cb20-215" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">&quot;#246D9A&quot;</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb20-216"><a href="#cb20-216" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> k_elegido, <span class="at">linetype =</span> <span class="dv">2</span>, <span class="at">color =</span> <span class="st">&quot;#B96019&quot;</span>) <span class="sc">+</span></span>
-<span id="cb20-217"><a href="#cb20-217" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>) <span class="sc">+</span></span>
-<span id="cb20-218"><a href="#cb20-218" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Número de grupos (k)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Suma de cuadrados interna (WSS)&quot;</span>)</span>
-<span id="cb20-219"><a href="#cb20-219" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-190"><a href="#cb20-190" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-191"><a href="#cb20-191" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: evaluar-k</span></span>
+<span id="cb20-192"><a href="#cb20-192" aria-hidden="true" tabindex="-1"></a>modelos <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, <span class="cf">function</span>(k) {</span>
+<span id="cb20-193"><a href="#cb20-193" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb20-194"><a href="#cb20-194" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kmeans</span>(datos_escalados, <span class="at">centers =</span> k, <span class="at">nstart =</span> <span class="dv">25</span>, <span class="at">iter.max =</span> <span class="dv">100</span>)</span>
+<span id="cb20-195"><a href="#cb20-195" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb20-196"><a href="#cb20-196" aria-hidden="true" tabindex="-1"></a>wss <span class="ot">&lt;-</span> <span class="fu">vapply</span>(modelos, <span class="cf">function</span>(m) m<span class="sc">$</span>tot.withinss, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb20-197"><a href="#cb20-197" aria-hidden="true" tabindex="-1"></a>siluetas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_real_</span>, <span class="fu">vapply</span>(modelos[<span class="dv">2</span><span class="sc">:</span><span class="dv">8</span>], <span class="cf">function</span>(m) {</span>
+<span id="cb20-198"><a href="#cb20-198" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(cluster<span class="sc">::</span><span class="fu">silhouette</span>(m<span class="sc">$</span>cluster, distancias)[, <span class="st">&quot;sil_width&quot;</span>])</span>
+<span id="cb20-199"><a href="#cb20-199" aria-hidden="true" tabindex="-1"></a>}, <span class="fu">numeric</span>(<span class="dv">1</span>)))</span>
+<span id="cb20-200"><a href="#cb20-200" aria-hidden="true" tabindex="-1"></a>evaluacion <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">k =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, <span class="at">WSS =</span> wss, <span class="at">Silueta_media =</span> siluetas)</span>
+<span id="cb20-201"><a href="#cb20-201" aria-hidden="true" tabindex="-1"></a>k_elegido <span class="ot">&lt;-</span> evaluacion<span class="sc">$</span>k[<span class="fu">which.max</span>(evaluacion<span class="sc">$</span>Silueta_media)]</span>
+<span id="cb20-202"><a href="#cb20-202" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(evaluacion, <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">3</span>),</span>
+<span id="cb20-203"><a href="#cb20-203" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Comparación de soluciones de uno a ocho grupos&quot;</span>)</span>
+<span id="cb20-204"><a href="#cb20-204" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-205"><a href="#cb20-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-208"><a href="#cb20-208" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-209"><a href="#cb20-209" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: grafico-codo</span></span>
+<span id="cb20-210"><a href="#cb20-210" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Curva del codo. La línea discontinua señala la solución seleccionada.&quot;</span></span>
+<span id="cb20-211"><a href="#cb20-211" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(evaluacion, <span class="fu">aes</span>(k, WSS)) <span class="sc">+</span></span>
+<span id="cb20-212"><a href="#cb20-212" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">&quot;#246D9A&quot;</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb20-213"><a href="#cb20-213" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">&quot;#246D9A&quot;</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb20-214"><a href="#cb20-214" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> k_elegido, <span class="at">linetype =</span> <span class="dv">2</span>, <span class="at">color =</span> <span class="st">&quot;#B96019&quot;</span>) <span class="sc">+</span></span>
+<span id="cb20-215"><a href="#cb20-215" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>) <span class="sc">+</span></span>
+<span id="cb20-216"><a href="#cb20-216" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Número de grupos (k)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Suma de cuadrados interna (WSS)&quot;</span>)</span>
+<span id="cb20-217"><a href="#cb20-217" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-218"><a href="#cb20-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-219"><a href="#cb20-219" aria-hidden="true" tabindex="-1"></a>Decisión. Se seleccionan <span class="in">`r k_elegido`</span> grupos, porque esta solución tiene la mayor silueta media entre k = 2 y k = 8: <span class="in">`r numero(siluetas[k_elegido], 3)`</span>. Sin embargo, la silueta de dos grupos es <span class="in">`r numero(siluetas[2], 3)`</span>, muy cercana.</span>
 <span id="cb20-220"><a href="#cb20-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-221"><a href="#cb20-221" aria-hidden="true" tabindex="-1"></a>**Decisión.** Se seleccionan **`r k_elegido` grupos**, porque esta solución tiene la mayor silueta media entre k = 2 y k = 8: <span class="in">`r numero(siluetas[k_elegido], 3)`</span>. Sin embargo, la silueta de dos grupos es <span class="in">`r numero(siluetas[2], 3)`</span>, muy cercana.</span>
+<span id="cb20-221"><a href="#cb20-221" aria-hidden="true" tabindex="-1"></a>La curva no muestra un codo inequívoco y la separación es débil. Por ello, cuatro grupos se considera una solución exploratoria para describir estos datos, no una demostración de que existan cuatro tipos clínicos naturales. Tampoco se copia automáticamente el número de grupos del ejemplo de clase.</span>
 <span id="cb20-222"><a href="#cb20-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-223"><a href="#cb20-223" aria-hidden="true" tabindex="-1"></a>La curva no muestra un codo inequívoco y la separación es débil. Por ello, cuatro grupos se considera una solución exploratoria para describir estos datos, no una demostración de que existan cuatro tipos clínicos naturales. Tampoco se copia automáticamente el número de grupos del ejemplo de clase.</span>
+<span id="cb20-223"><a href="#cb20-223" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Agrupamiento jerárquico de Ward.D2</span></span>
 <span id="cb20-224"><a href="#cb20-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-225"><a href="#cb20-225" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Agrupamiento jerárquico de Ward.D2</span></span>
+<span id="cb20-225"><a href="#cb20-225" aria-hidden="true" tabindex="-1"></a>Ward.D2 comienza con registros individuales y los fusiona buscando minimizar el aumento de variación dentro de los grupos. Se utiliza la matriz de distancias euclidianas y se corta el árbol en cuatro grupos para compararlo con k-means. <span class="co">[</span><span class="ot">Documentación de `hclust()`</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/hclust.html)</span>.</span>
 <span id="cb20-226"><a href="#cb20-226" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-227"><a href="#cb20-227" aria-hidden="true" tabindex="-1"></a>Ward.D2 comienza con registros individuales y los fusiona buscando minimizar el aumento de variación dentro de los grupos. Se utiliza la matriz de distancias euclidianas y se corta el árbol en cuatro grupos para compararlo con k-means. <span class="co">[</span><span class="ot">Documentación de `hclust()`</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/hclust.html)</span>.</span>
-<span id="cb20-228"><a href="#cb20-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-231"><a href="#cb20-231" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-232"><a href="#cb20-232" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: dendrograma</span></span>
-<span id="cb20-233"><a href="#cb20-233" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Dendrograma de Ward.D2 con corte en cuatro grupos.&quot;</span></span>
-<span id="cb20-234"><a href="#cb20-234" aria-hidden="true" tabindex="-1"></a>arbol <span class="ot">&lt;-</span> <span class="fu">hclust</span>(distancias, <span class="at">method =</span> <span class="st">&quot;ward.D2&quot;</span>)</span>
-<span id="cb20-235"><a href="#cb20-235" aria-hidden="true" tabindex="-1"></a>grupo_ward <span class="ot">&lt;-</span> <span class="fu">cutree</span>(arbol, <span class="at">k =</span> k_elegido)</span>
-<span id="cb20-236"><a href="#cb20-236" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(arbol, <span class="at">labels =</span> <span class="cn">FALSE</span>, <span class="at">hang =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
-<span id="cb20-237"><a href="#cb20-237" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;Agrupamiento jerárquico en la base de pie diabético&quot;</span>,</span>
-<span id="cb20-238"><a href="#cb20-238" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Registros ordenados por el árbol&quot;</span>,</span>
-<span id="cb20-239"><a href="#cb20-239" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Altura de fusión de Ward.D2&quot;</span>, <span class="at">sub =</span> <span class="st">&quot;&quot;</span>)</span>
-<span id="cb20-240"><a href="#cb20-240" aria-hidden="true" tabindex="-1"></a><span class="fu">rect.hclust</span>(arbol, <span class="at">k =</span> k_elegido, <span class="at">border =</span> <span class="st">&quot;#246D9A&quot;</span>)</span>
-<span id="cb20-241"><a href="#cb20-241" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-229"><a href="#cb20-229" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-230"><a href="#cb20-230" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: dendrograma</span></span>
+<span id="cb20-231"><a href="#cb20-231" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Dendrograma de Ward.D2 con corte en cuatro grupos.&quot;</span></span>
+<span id="cb20-232"><a href="#cb20-232" aria-hidden="true" tabindex="-1"></a>arbol <span class="ot">&lt;-</span> <span class="fu">hclust</span>(distancias, <span class="at">method =</span> <span class="st">&quot;ward.D2&quot;</span>)</span>
+<span id="cb20-233"><a href="#cb20-233" aria-hidden="true" tabindex="-1"></a>grupo_ward <span class="ot">&lt;-</span> <span class="fu">cutree</span>(arbol, <span class="at">k =</span> k_elegido)</span>
+<span id="cb20-234"><a href="#cb20-234" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(arbol, <span class="at">labels =</span> <span class="cn">FALSE</span>, <span class="at">hang =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
+<span id="cb20-235"><a href="#cb20-235" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;Agrupamiento jerárquico en la base de pie diabético&quot;</span>,</span>
+<span id="cb20-236"><a href="#cb20-236" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Registros ordenados por el árbol&quot;</span>,</span>
+<span id="cb20-237"><a href="#cb20-237" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Altura de fusión de Ward.D2&quot;</span>, <span class="at">sub =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb20-238"><a href="#cb20-238" aria-hidden="true" tabindex="-1"></a><span class="fu">rect.hclust</span>(arbol, <span class="at">k =</span> k_elegido, <span class="at">border =</span> <span class="st">&quot;#246D9A&quot;</span>)</span>
+<span id="cb20-239"><a href="#cb20-239" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-240"><a href="#cb20-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-241"><a href="#cb20-241" aria-hidden="true" tabindex="-1"></a>Cada extremo inferior corresponde a un registro. Las ramas representan fusiones sucesivas. Las uniones bajas tienen menor costo según Ward; las altas combinan conjuntos más diferentes. La posición horizontal muestra el orden del árbol y no representa tiempo.</span>
 <span id="cb20-242"><a href="#cb20-242" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-243"><a href="#cb20-243" aria-hidden="true" tabindex="-1"></a>Cada extremo inferior corresponde a un registro. Las ramas representan fusiones sucesivas. Las uniones bajas tienen menor costo según Ward; las altas combinan conjuntos más diferentes. La posición horizontal muestra el orden del árbol y no representa tiempo.</span>
-<span id="cb20-244"><a href="#cb20-244" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-247"><a href="#cb20-247" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-248"><a href="#cb20-248" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tamanos-ward</span></span>
-<span id="cb20-249"><a href="#cb20-249" aria-hidden="true" tabindex="-1"></a>tabla_ward <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb20-250"><a href="#cb20-250" aria-hidden="true" tabindex="-1"></a>  <span class="at">Grupo =</span> <span class="fu">names</span>(<span class="fu">table</span>(grupo_ward)),</span>
-<span id="cb20-251"><a href="#cb20-251" aria-hidden="true" tabindex="-1"></a>  <span class="at">Registros =</span> <span class="fu">as.integer</span>(<span class="fu">table</span>(grupo_ward))</span>
-<span id="cb20-252"><a href="#cb20-252" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb20-253"><a href="#cb20-253" aria-hidden="true" tabindex="-1"></a>tabla_ward<span class="sc">$</span>Porcentaje <span class="ot">&lt;-</span> <span class="fu">porcentaje</span>(tabla_ward<span class="sc">$</span>Registros <span class="sc">/</span> <span class="fu">nrow</span>(analisis))</span>
-<span id="cb20-254"><a href="#cb20-254" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_ward, <span class="at">caption =</span> <span class="st">&quot;Tamaños de los grupos jerárquicos&quot;</span>)</span>
-<span id="cb20-255"><a href="#cb20-255" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-245"><a href="#cb20-245" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-246"><a href="#cb20-246" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tamanos-ward</span></span>
+<span id="cb20-247"><a href="#cb20-247" aria-hidden="true" tabindex="-1"></a>tabla_ward <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb20-248"><a href="#cb20-248" aria-hidden="true" tabindex="-1"></a>  <span class="at">Grupo =</span> <span class="fu">names</span>(<span class="fu">table</span>(grupo_ward)),</span>
+<span id="cb20-249"><a href="#cb20-249" aria-hidden="true" tabindex="-1"></a>  <span class="at">Registros =</span> <span class="fu">as.integer</span>(<span class="fu">table</span>(grupo_ward))</span>
+<span id="cb20-250"><a href="#cb20-250" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-251"><a href="#cb20-251" aria-hidden="true" tabindex="-1"></a>tabla_ward<span class="sc">$</span>Porcentaje <span class="ot">&lt;-</span> <span class="fu">porcentaje</span>(tabla_ward<span class="sc">$</span>Registros <span class="sc">/</span> <span class="fu">nrow</span>(analisis))</span>
+<span id="cb20-252"><a href="#cb20-252" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_ward, <span class="at">caption =</span> <span class="st">&quot;Tamaños de los grupos jerárquicos&quot;</span>)</span>
+<span id="cb20-253"><a href="#cb20-253" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-254"><a href="#cb20-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-255"><a href="#cb20-255" aria-hidden="true" tabindex="-1"></a>Interpretación. Ward produce grupos de <span class="in">`r paste(tabla_ward$Registros, collapse = &quot;, &quot;)`</span> registros. Uno contiene un solo registro, con urea de 236 en la escala del archivo. Este resultado muestra la sensibilidad del método a una observación extrema. Se mantiene el valor registrado porque no existe una fuente que permita corregirlo; el grupo de una sola observación no debe tratarse como un perfil clínico consolidado.</span>
 <span id="cb20-256"><a href="#cb20-256" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-257"><a href="#cb20-257" aria-hidden="true" tabindex="-1"></a>**Interpretación.** Ward produce grupos de <span class="in">`r paste(tabla_ward$Registros, collapse = &quot;, &quot;)`</span> registros. Uno contiene un solo registro, con urea de 236 en la escala del archivo. Este resultado muestra la sensibilidad del método a una observación extrema. Se mantiene el valor registrado porque no existe una fuente que permita corregirlo; el grupo de una sola observación no debe tratarse como un perfil clínico consolidado.</span>
+<span id="cb20-257"><a href="#cb20-257" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. Agrupamiento con k-means</span></span>
 <span id="cb20-258"><a href="#cb20-258" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-259"><a href="#cb20-259" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. Agrupamiento con k-means</span></span>
+<span id="cb20-259"><a href="#cb20-259" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6.1. Ajuste y resultado general</span></span>
 <span id="cb20-260"><a href="#cb20-260" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-261"><a href="#cb20-261" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6.1. Ajuste y resultado general</span></span>
+<span id="cb20-261"><a href="#cb20-261" aria-hidden="true" tabindex="-1"></a>K-means busca centros que reduzcan la variación dentro de los grupos. <span class="in">`set.seed(123)`</span> permite reproducir la inicialización y <span class="in">`nstart = 25`</span> compara 25 conjuntos de centros iniciales. <span class="in">`iter.max = 100`</span> da margen a la convergencia. <span class="co">[</span><span class="ot">Documentación de `kmeans()`</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kmeans.html)</span>.</span>
 <span id="cb20-262"><a href="#cb20-262" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-263"><a href="#cb20-263" aria-hidden="true" tabindex="-1"></a>K-means busca centros que reduzcan la variación dentro de los grupos. <span class="in">`set.seed(123)`</span> permite reproducir la inicialización y <span class="in">`nstart = 25`</span> compara 25 conjuntos de centros iniciales. <span class="in">`iter.max = 100`</span> da margen a la convergencia. <span class="co">[</span><span class="ot">Documentación de `kmeans()`</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kmeans.html)</span>.</span>
-<span id="cb20-264"><a href="#cb20-264" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-267"><a href="#cb20-267" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-268"><a href="#cb20-268" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ajuste-kmeans</span></span>
-<span id="cb20-269"><a href="#cb20-269" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb20-270"><a href="#cb20-270" aria-hidden="true" tabindex="-1"></a>km_res <span class="ot">&lt;-</span> <span class="fu">kmeans</span>(datos_escalados, <span class="at">centers =</span> k_elegido,</span>
-<span id="cb20-271"><a href="#cb20-271" aria-hidden="true" tabindex="-1"></a>                 <span class="at">nstart =</span> <span class="dv">25</span>, <span class="at">iter.max =</span> <span class="dv">100</span>)</span>
-<span id="cb20-272"><a href="#cb20-272" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(km_res<span class="sc">$</span>ifault <span class="sc">==</span> <span class="dv">0</span>)</span>
-<span id="cb20-273"><a href="#cb20-273" aria-hidden="true" tabindex="-1"></a>grupo <span class="ot">&lt;-</span> <span class="fu">factor</span>(km_res<span class="sc">$</span>cluster)</span>
-<span id="cb20-274"><a href="#cb20-274" aria-hidden="true" tabindex="-1"></a>sil <span class="ot">&lt;-</span> cluster<span class="sc">::</span><span class="fu">silhouette</span>(km_res<span class="sc">$</span>cluster, distancias)</span>
-<span id="cb20-275"><a href="#cb20-275" aria-hidden="true" tabindex="-1"></a>tabla_kmeans <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb20-276"><a href="#cb20-276" aria-hidden="true" tabindex="-1"></a>  <span class="at">Grupo =</span> <span class="fu">seq_len</span>(k_elegido),</span>
-<span id="cb20-277"><a href="#cb20-277" aria-hidden="true" tabindex="-1"></a>  <span class="at">Registros =</span> km_res<span class="sc">$</span>size,</span>
-<span id="cb20-278"><a href="#cb20-278" aria-hidden="true" tabindex="-1"></a>  <span class="at">Porcentaje =</span> <span class="fu">porcentaje</span>(km_res<span class="sc">$</span>size <span class="sc">/</span> <span class="fu">nrow</span>(analisis)),</span>
-<span id="cb20-279"><a href="#cb20-279" aria-hidden="true" tabindex="-1"></a>  <span class="at">WSS =</span> km_res<span class="sc">$</span>withinss</span>
-<span id="cb20-280"><a href="#cb20-280" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb20-281"><a href="#cb20-281" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_kmeans, <span class="at">digits =</span> <span class="dv">2</span>,</span>
-<span id="cb20-282"><a href="#cb20-282" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Tamaño y dispersión interna de los grupos de k-means&quot;</span>)</span>
-<span id="cb20-283"><a href="#cb20-283" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-265"><a href="#cb20-265" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-266"><a href="#cb20-266" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ajuste-kmeans</span></span>
+<span id="cb20-267"><a href="#cb20-267" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb20-268"><a href="#cb20-268" aria-hidden="true" tabindex="-1"></a>km_res <span class="ot">&lt;-</span> <span class="fu">kmeans</span>(datos_escalados, <span class="at">centers =</span> k_elegido,</span>
+<span id="cb20-269"><a href="#cb20-269" aria-hidden="true" tabindex="-1"></a>                 <span class="at">nstart =</span> <span class="dv">25</span>, <span class="at">iter.max =</span> <span class="dv">100</span>)</span>
+<span id="cb20-270"><a href="#cb20-270" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(km_res<span class="sc">$</span>ifault <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb20-271"><a href="#cb20-271" aria-hidden="true" tabindex="-1"></a>grupo <span class="ot">&lt;-</span> <span class="fu">factor</span>(km_res<span class="sc">$</span>cluster)</span>
+<span id="cb20-272"><a href="#cb20-272" aria-hidden="true" tabindex="-1"></a>sil <span class="ot">&lt;-</span> cluster<span class="sc">::</span><span class="fu">silhouette</span>(km_res<span class="sc">$</span>cluster, distancias)</span>
+<span id="cb20-273"><a href="#cb20-273" aria-hidden="true" tabindex="-1"></a>tabla_kmeans <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb20-274"><a href="#cb20-274" aria-hidden="true" tabindex="-1"></a>  <span class="at">Grupo =</span> <span class="fu">seq_len</span>(k_elegido),</span>
+<span id="cb20-275"><a href="#cb20-275" aria-hidden="true" tabindex="-1"></a>  <span class="at">Registros =</span> km_res<span class="sc">$</span>size,</span>
+<span id="cb20-276"><a href="#cb20-276" aria-hidden="true" tabindex="-1"></a>  <span class="at">Porcentaje =</span> <span class="fu">porcentaje</span>(km_res<span class="sc">$</span>size <span class="sc">/</span> <span class="fu">nrow</span>(analisis)),</span>
+<span id="cb20-277"><a href="#cb20-277" aria-hidden="true" tabindex="-1"></a>  <span class="at">WSS =</span> km_res<span class="sc">$</span>withinss</span>
+<span id="cb20-278"><a href="#cb20-278" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-279"><a href="#cb20-279" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_kmeans, <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb20-280"><a href="#cb20-280" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Tamaño y dispersión interna de los grupos de k-means&quot;</span>)</span>
+<span id="cb20-281"><a href="#cb20-281" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-282"><a href="#cb20-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-283"><a href="#cb20-283" aria-hidden="true" tabindex="-1"></a>K-means forma grupos de <span class="in">`r paste(km_res$size, collapse = &quot;, &quot;)`</span> registros. Su WSS total es <span class="in">`r numero(km_res$tot.withinss)`</span>. La razón entre suma de cuadrados entre grupos y suma de cuadrados total es <span class="in">`r porcentaje(km_res$betweenss / km_res$totss)`</span>: resume la dispersión asociada a la separación entre centros, no la exactitud de una predicción clínica.</span>
 <span id="cb20-284"><a href="#cb20-284" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-285"><a href="#cb20-285" aria-hidden="true" tabindex="-1"></a>K-means forma grupos de **`r paste(km_res$size, collapse = &quot;, &quot;)` registros**. Su WSS total es <span class="in">`r numero(km_res$tot.withinss)`</span>. La razón entre suma de cuadrados entre grupos y suma de cuadrados total es <span class="in">`r porcentaje(km_res$betweenss / km_res$totss)`</span>: resume la dispersión asociada a la separación entre centros, no la exactitud de una predicción clínica.</span>
+<span id="cb20-285"><a href="#cb20-285" aria-hidden="true" tabindex="-1"></a>Hay <span class="in">`r sum(sil[, &quot;sil_width&quot;] &lt; 0)`</span> registros con silueta negativa. Junto con la silueta media baja, esto indica solapamiento y limita la claridad de la clasificación.</span>
 <span id="cb20-286"><a href="#cb20-286" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-287"><a href="#cb20-287" aria-hidden="true" tabindex="-1"></a>Hay <span class="in">`r sum(sil[, &quot;sil_width&quot;] &lt; 0)`</span> registros con silueta negativa. Junto con la silueta media baja, esto indica solapamiento y limita la claridad de la clasificación.</span>
-<span id="cb20-288"><a href="#cb20-288" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-289"><a href="#cb20-289" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
-<span id="cb20-290"><a href="#cb20-290" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Salida completa de k-means<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
-<span id="cb20-291"><a href="#cb20-291" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-294"><a href="#cb20-294" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-295"><a href="#cb20-295" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: salida-kmeans</span></span>
-<span id="cb20-296"><a href="#cb20-296" aria-hidden="true" tabindex="-1"></a>km_res</span>
-<span id="cb20-297"><a href="#cb20-297" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-287"><a href="#cb20-287" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb20-288"><a href="#cb20-288" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Salida completa de k-means<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb20-289"><a href="#cb20-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-292"><a href="#cb20-292" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-293"><a href="#cb20-293" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: salida-kmeans</span></span>
+<span id="cb20-294"><a href="#cb20-294" aria-hidden="true" tabindex="-1"></a>km_res</span>
+<span id="cb20-295"><a href="#cb20-295" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-296"><a href="#cb20-296" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-297"><a href="#cb20-297" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
 <span id="cb20-298"><a href="#cb20-298" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-299"><a href="#cb20-299" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb20-299"><a href="#cb20-299" aria-hidden="true" tabindex="-1"></a>En esta salida, <span class="in">`Cluster means`</span> muestra los centros estandarizados, <span class="in">`Clustering vector`</span> indica la asignación de cada registro y <span class="in">`Within cluster sum of squares`</span> presenta la variación dentro de cada grupo.</span>
 <span id="cb20-300"><a href="#cb20-300" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-301"><a href="#cb20-301" aria-hidden="true" tabindex="-1"></a>En esta salida, <span class="in">`Cluster means`</span> muestra los centros estandarizados, <span class="in">`Clustering vector`</span> indica la asignación de cada registro y <span class="in">`Within cluster sum of squares`</span> presenta la variación dentro de cada grupo.</span>
+<span id="cb20-301"><a href="#cb20-301" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6.2. Centros y perfiles de los grupos</span></span>
 <span id="cb20-302"><a href="#cb20-302" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-303"><a href="#cb20-303" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6.2. Centros y perfiles de los grupos</span></span>
-<span id="cb20-304"><a href="#cb20-304" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-307"><a href="#cb20-307" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-308"><a href="#cb20-308" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: perfiles</span></span>
-<span id="cb20-309"><a href="#cb20-309" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(km_res<span class="sc">$</span>centers, <span class="at">digits =</span> <span class="dv">2</span>,</span>
-<span id="cb20-310"><a href="#cb20-310" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Edad&quot;</span>, <span class="st">&quot;Diastólica&quot;</span>, <span class="st">&quot;N.º comorbilidades&quot;</span>, <span class="st">&quot;Urea&quot;</span>),</span>
-<span id="cb20-311"><a href="#cb20-311" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Centros en escala estandarizada&quot;</span>)</span>
-<span id="cb20-312"><a href="#cb20-312" aria-hidden="true" tabindex="-1"></a>medias <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(analisis, <span class="fu">list</span>(<span class="at">Grupo =</span> km_res<span class="sc">$</span>cluster), mean)</span>
-<span id="cb20-313"><a href="#cb20-313" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(medias, <span class="at">digits =</span> <span class="dv">2</span>,</span>
-<span id="cb20-314"><a href="#cb20-314" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Grupo&quot;</span>, <span class="st">&quot;Edad&quot;</span>, <span class="st">&quot;Diastólica&quot;</span>,</span>
-<span id="cb20-315"><a href="#cb20-315" aria-hidden="true" tabindex="-1"></a>                    <span class="st">&quot;N.º comorbilidades&quot;</span>, <span class="st">&quot;Urea&quot;</span>),</span>
-<span id="cb20-316"><a href="#cb20-316" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Medias de las variables en la escala original del archivo&quot;</span>)</span>
-<span id="cb20-317"><a href="#cb20-317" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-305"><a href="#cb20-305" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-306"><a href="#cb20-306" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: perfiles</span></span>
+<span id="cb20-307"><a href="#cb20-307" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(km_res<span class="sc">$</span>centers, <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb20-308"><a href="#cb20-308" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Edad&quot;</span>, <span class="st">&quot;Diastólica&quot;</span>, <span class="st">&quot;N.º comorbilidades&quot;</span>, <span class="st">&quot;Urea&quot;</span>),</span>
+<span id="cb20-309"><a href="#cb20-309" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Centros en escala estandarizada&quot;</span>)</span>
+<span id="cb20-310"><a href="#cb20-310" aria-hidden="true" tabindex="-1"></a>medias <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(analisis, <span class="fu">list</span>(<span class="at">Grupo =</span> km_res<span class="sc">$</span>cluster), mean)</span>
+<span id="cb20-311"><a href="#cb20-311" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(medias, <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb20-312"><a href="#cb20-312" aria-hidden="true" tabindex="-1"></a>      <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Grupo&quot;</span>, <span class="st">&quot;Edad&quot;</span>, <span class="st">&quot;Diastólica&quot;</span>,</span>
+<span id="cb20-313"><a href="#cb20-313" aria-hidden="true" tabindex="-1"></a>                    <span class="st">&quot;N.º comorbilidades&quot;</span>, <span class="st">&quot;Urea&quot;</span>),</span>
+<span id="cb20-314"><a href="#cb20-314" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Medias de las variables en la escala original del archivo&quot;</span>)</span>
+<span id="cb20-315"><a href="#cb20-315" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-316"><a href="#cb20-316" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-317"><a href="#cb20-317" aria-hidden="true" tabindex="-1"></a>En los centros estandarizados, un valor positivo está por encima de la media de la muestra y uno negativo por debajo. El segundo cuadro permite interpretar las diferencias en la escala registrada:</span>
 <span id="cb20-318"><a href="#cb20-318" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-319"><a href="#cb20-319" aria-hidden="true" tabindex="-1"></a>En los centros estandarizados, un valor positivo está por encima de la media de la muestra y uno negativo por debajo. El segundo cuadro permite interpretar las diferencias en la escala registrada:</span>
-<span id="cb20-320"><a href="#cb20-320" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-321"><a href="#cb20-321" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Grupo 1:** reúne <span class="in">`r km_res$size[1]`</span> registros. Tiene la mayor presión diastólica media (<span class="in">`r numero(medias[[variables[2]]][1])`</span>), con edad media de <span class="in">`r numero(medias$edad[1])`</span> años y urea media de <span class="in">`r numero(medias$urea[1])`</span>.</span>
-<span id="cb20-322"><a href="#cb20-322" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Grupo 2:** reúne <span class="in">`r km_res$size[2]`</span> registros. Presenta menor edad media (<span class="in">`r numero(medias$edad[2])`</span> años) y menor número medio registrado de comorbilidades (<span class="in">`r numero(medias$num_comorbilidades[2])`</span>) que los otros grupos.</span>
-<span id="cb20-323"><a href="#cb20-323" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Grupo 3:** reúne <span class="in">`r km_res$size[3]`</span> registros. Tiene la mayor edad media (<span class="in">`r numero(medias$edad[3])`</span> años) y un conteo medio registrado de comorbilidades de <span class="in">`r numero(medias$num_comorbilidades[3])`</span>.</span>
-<span id="cb20-324"><a href="#cb20-324" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Grupo 4:** reúne <span class="in">`r km_res$size[4]`</span> registros. Destaca por su urea media de <span class="in">`r numero(medias$urea[4])`</span>, mayor que la de los otros grupos. No es adecuado asignarle un diagnóstico o un nivel de riesgo solo por ese promedio.</span>
+<span id="cb20-319"><a href="#cb20-319" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Grupo 1: reúne <span class="in">`r km_res$size[1]`</span> registros. Tiene la mayor presión diastólica media (<span class="in">`r numero(medias[[variables[2]]][1])`</span>), con edad media de <span class="in">`r numero(medias$edad[1])`</span> años y urea media de <span class="in">`r numero(medias$urea[1])`</span>.</span>
+<span id="cb20-320"><a href="#cb20-320" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Grupo 2: reúne <span class="in">`r km_res$size[2]`</span> registros. Presenta menor edad media (<span class="in">`r numero(medias$edad[2])`</span> años) y menor número medio registrado de comorbilidades (<span class="in">`r numero(medias$num_comorbilidades[2])`</span>) que los otros grupos.</span>
+<span id="cb20-321"><a href="#cb20-321" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Grupo 3: reúne <span class="in">`r km_res$size[3]`</span> registros. Tiene la mayor edad media (<span class="in">`r numero(medias$edad[3])`</span> años) y un conteo medio registrado de comorbilidades de <span class="in">`r numero(medias$num_comorbilidades[3])`</span>.</span>
+<span id="cb20-322"><a href="#cb20-322" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Grupo 4: reúne <span class="in">`r km_res$size[4]`</span> registros. Destaca por su urea media de <span class="in">`r numero(medias$urea[4])`</span>, mayor que la de los otros grupos. No es adecuado asignarle un diagnóstico o un nivel de riesgo solo por ese promedio.</span>
+<span id="cb20-323"><a href="#cb20-323" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-324"><a href="#cb20-324" aria-hidden="true" tabindex="-1"></a>Estas descripciones comparan medias. No todos los registros de un grupo tienen esos valores y las diferencias no implican causalidad. El conteo de comorbilidades debe leerse con la limitación de calidad señalada anteriormente.</span>
 <span id="cb20-325"><a href="#cb20-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-326"><a href="#cb20-326" aria-hidden="true" tabindex="-1"></a>Estas descripciones comparan medias. No todos los registros de un grupo tienen esos valores y las diferencias no implican causalidad. El conteo de comorbilidades debe leerse con la limitación de calidad señalada anteriormente.</span>
+<span id="cb20-326"><a href="#cb20-326" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6.3. Comparación entre métodos</span></span>
 <span id="cb20-327"><a href="#cb20-327" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-328"><a href="#cb20-328" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6.3. Comparación entre métodos</span></span>
-<span id="cb20-329"><a href="#cb20-329" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-332"><a href="#cb20-332" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-333"><a href="#cb20-333" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: comparacion-metodos</span></span>
-<span id="cb20-334"><a href="#cb20-334" aria-hidden="true" tabindex="-1"></a>comparacion <span class="ot">&lt;-</span> <span class="fu">table</span>(<span class="at">Ward =</span> grupo_ward, <span class="at">Kmeans =</span> km_res<span class="sc">$</span>cluster)</span>
-<span id="cb20-335"><a href="#cb20-335" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(comparacion, <span class="at">col.names =</span> <span class="fu">paste</span>(<span class="st">&quot;K-means&quot;</span>, <span class="fu">seq_len</span>(k_elegido)),</span>
-<span id="cb20-336"><a href="#cb20-336" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Cruce entre los grupos de Ward y de k-means&quot;</span>)</span>
-<span id="cb20-337"><a href="#cb20-337" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-330"><a href="#cb20-330" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-331"><a href="#cb20-331" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: comparacion-metodos</span></span>
+<span id="cb20-332"><a href="#cb20-332" aria-hidden="true" tabindex="-1"></a>comparacion <span class="ot">&lt;-</span> <span class="fu">table</span>(<span class="at">Ward =</span> grupo_ward, <span class="at">Kmeans =</span> km_res<span class="sc">$</span>cluster)</span>
+<span id="cb20-333"><a href="#cb20-333" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(comparacion, <span class="at">col.names =</span> <span class="fu">paste</span>(<span class="st">&quot;K-means&quot;</span>, <span class="fu">seq_len</span>(k_elegido)),</span>
+<span id="cb20-334"><a href="#cb20-334" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Cruce entre los grupos de Ward y de k-means&quot;</span>)</span>
+<span id="cb20-335"><a href="#cb20-335" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-336"><a href="#cb20-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-337"><a href="#cb20-337" aria-hidden="true" tabindex="-1"></a>Las filas representan grupos de Ward y las columnas grupos de k-means. Los números de grupo son etiquetas, por lo que no deben emparejarse automáticamente por tener el mismo número. En esta base las particiones difieren: las filas se distribuyen entre varias columnas y Ward conserva un grupo de una sola observación.</span>
 <span id="cb20-338"><a href="#cb20-338" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-339"><a href="#cb20-339" aria-hidden="true" tabindex="-1"></a>Las filas representan grupos de Ward y las columnas grupos de k-means. Los números de grupo son etiquetas, por lo que no deben emparejarse automáticamente por tener el mismo número. En esta base las particiones difieren: las filas se distribuyen entre varias columnas y Ward conserva un grupo de una sola observación.</span>
+<span id="cb20-339"><a href="#cb20-339" aria-hidden="true" tabindex="-1"></a>El contraste muestra que los perfiles dependen del método. Ward efectúa fusiones sucesivas, mientras que k-means puede reasignar registros a centros distintos.</span>
 <span id="cb20-340"><a href="#cb20-340" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-341"><a href="#cb20-341" aria-hidden="true" tabindex="-1"></a>El contraste muestra que los perfiles dependen del método. Ward efectúa fusiones sucesivas, mientras que k-means puede reasignar registros a centros distintos.</span>
+<span id="cb20-341"><a href="#cb20-341" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7. Representación mediante componentes principales</span></span>
 <span id="cb20-342"><a href="#cb20-342" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-343"><a href="#cb20-343" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7. Representación mediante componentes principales</span></span>
+<span id="cb20-343"><a href="#cb20-343" aria-hidden="true" tabindex="-1"></a>PCA resume la variación de las cuatro variables estandarizadas en componentes. Se representan las dos primeras, conservando en el color y la forma la asignación de k-means. PCA se usa para visualizar: los grupos se calcularon con las cuatro variables, no solo con los dos ejes dibujados. <span class="co">[</span><span class="ot">Documentación de `prcomp()`</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prcomp.html)</span>.</span>
 <span id="cb20-344"><a href="#cb20-344" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-345"><a href="#cb20-345" aria-hidden="true" tabindex="-1"></a>PCA resume la variación de las cuatro variables estandarizadas en componentes. Se representan las dos primeras, conservando en el color y la forma la asignación de k-means. PCA se usa para visualizar: los grupos se calcularon con las cuatro variables, no solo con los dos ejes dibujados. <span class="co">[</span><span class="ot">Documentación de `prcomp()`</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prcomp.html)</span>.</span>
-<span id="cb20-346"><a href="#cb20-346" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-349"><a href="#cb20-349" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-350"><a href="#cb20-350" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: pca</span></span>
-<span id="cb20-351"><a href="#cb20-351" aria-hidden="true" tabindex="-1"></a>pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(datos_escalados, <span class="at">center =</span> <span class="cn">FALSE</span>, <span class="at">scale. =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb20-352"><a href="#cb20-352" aria-hidden="true" tabindex="-1"></a>varianza_pca <span class="ot">&lt;-</span> pca<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">sum</span>(pca<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb20-353"><a href="#cb20-353" aria-hidden="true" tabindex="-1"></a>tabla_pca <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb20-354"><a href="#cb20-354" aria-hidden="true" tabindex="-1"></a>  <span class="at">Componente =</span> <span class="fu">c</span>(<span class="st">&quot;CP1&quot;</span>, <span class="st">&quot;CP2&quot;</span>, <span class="st">&quot;Acumulado CP1 + CP2&quot;</span>),</span>
-<span id="cb20-355"><a href="#cb20-355" aria-hidden="true" tabindex="-1"></a>  <span class="at">Porcentaje =</span> <span class="fu">porcentaje</span>(<span class="fu">c</span>(varianza_pca[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="fu">sum</span>(varianza_pca[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>])))</span>
-<span id="cb20-356"><a href="#cb20-356" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb20-357"><a href="#cb20-357" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_pca, <span class="at">caption =</span> <span class="st">&quot;Variación representada en las primeras componentes&quot;</span>)</span>
-<span id="cb20-358"><a href="#cb20-358" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-347"><a href="#cb20-347" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-348"><a href="#cb20-348" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: pca</span></span>
+<span id="cb20-349"><a href="#cb20-349" aria-hidden="true" tabindex="-1"></a>pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(datos_escalados, <span class="at">center =</span> <span class="cn">FALSE</span>, <span class="at">scale. =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb20-350"><a href="#cb20-350" aria-hidden="true" tabindex="-1"></a>varianza_pca <span class="ot">&lt;-</span> pca<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">sum</span>(pca<span class="sc">$</span>sdev<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb20-351"><a href="#cb20-351" aria-hidden="true" tabindex="-1"></a>tabla_pca <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb20-352"><a href="#cb20-352" aria-hidden="true" tabindex="-1"></a>  <span class="at">Componente =</span> <span class="fu">c</span>(<span class="st">&quot;CP1&quot;</span>, <span class="st">&quot;CP2&quot;</span>, <span class="st">&quot;Acumulado CP1 + CP2&quot;</span>),</span>
+<span id="cb20-353"><a href="#cb20-353" aria-hidden="true" tabindex="-1"></a>  <span class="at">Porcentaje =</span> <span class="fu">porcentaje</span>(<span class="fu">c</span>(varianza_pca[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="fu">sum</span>(varianza_pca[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>])))</span>
+<span id="cb20-354"><a href="#cb20-354" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-355"><a href="#cb20-355" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_pca, <span class="at">caption =</span> <span class="st">&quot;Variación representada en las primeras componentes&quot;</span>)</span>
+<span id="cb20-356"><a href="#cb20-356" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-357"><a href="#cb20-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-358"><a href="#cb20-358" aria-hidden="true" tabindex="-1"></a>Se usa <span class="in">`center = FALSE`</span> y <span class="in">`scale. = FALSE`</span> porque la matriz ya fue centrada y estandarizada. CP1 representa <span class="in">`r porcentaje(varianza_pca[1])`</span> y CP2 representa <span class="in">`r porcentaje(varianza_pca[2])`</span>. Juntas conservan <span class="in">`r porcentaje(sum(varianza_pca[1:2]))`</span> de la variación.</span>
 <span id="cb20-359"><a href="#cb20-359" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-360"><a href="#cb20-360" aria-hidden="true" tabindex="-1"></a>Se usa <span class="in">`center = FALSE`</span> y <span class="in">`scale. = FALSE`</span> porque la matriz ya fue centrada y estandarizada. CP1 representa <span class="in">`r porcentaje(varianza_pca[1])`</span> y CP2 representa <span class="in">`r porcentaje(varianza_pca[2])`</span>. Juntas conservan **`r porcentaje(sum(varianza_pca[1:2]))`** de la variación.</span>
-<span id="cb20-361"><a href="#cb20-361" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-364"><a href="#cb20-364" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb20-365"><a href="#cb20-365" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: grafico-pca</span></span>
-<span id="cb20-366"><a href="#cb20-366" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Plano de componentes principales, coloreado según los grupos de k-means.&quot;</span></span>
-<span id="cb20-367"><a href="#cb20-367" aria-hidden="true" tabindex="-1"></a>vista <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">CP1 =</span> pca<span class="sc">$</span>x[, <span class="dv">1</span>], <span class="at">CP2 =</span> pca<span class="sc">$</span>x[, <span class="dv">2</span>], <span class="at">Grupo =</span> grupo)</span>
-<span id="cb20-368"><a href="#cb20-368" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(vista, <span class="fu">aes</span>(CP1, CP2, <span class="at">color =</span> Grupo, <span class="at">shape =</span> Grupo)) <span class="sc">+</span></span>
-<span id="cb20-369"><a href="#cb20-369" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.4</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb20-370"><a href="#cb20-370" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> paleta) <span class="sc">+</span></span>
-<span id="cb20-371"><a href="#cb20-371" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_equal</span>() <span class="sc">+</span></span>
-<span id="cb20-372"><a href="#cb20-372" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">paste0</span>(<span class="st">&quot;CP1 (&quot;</span>, <span class="fu">numero</span>(<span class="dv">100</span> <span class="sc">*</span> varianza_pca[<span class="dv">1</span>]), <span class="st">&quot; %)&quot;</span>),</span>
-<span id="cb20-373"><a href="#cb20-373" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="fu">paste0</span>(<span class="st">&quot;CP2 (&quot;</span>, <span class="fu">numero</span>(<span class="dv">100</span> <span class="sc">*</span> varianza_pca[<span class="dv">2</span>]), <span class="st">&quot; %)&quot;</span>))</span>
-<span id="cb20-374"><a href="#cb20-374" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-362"><a href="#cb20-362" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-363"><a href="#cb20-363" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: grafico-pca</span></span>
+<span id="cb20-364"><a href="#cb20-364" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Plano de componentes principales, coloreado según los grupos de k-means.&quot;</span></span>
+<span id="cb20-365"><a href="#cb20-365" aria-hidden="true" tabindex="-1"></a>vista <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">CP1 =</span> pca<span class="sc">$</span>x[, <span class="dv">1</span>], <span class="at">CP2 =</span> pca<span class="sc">$</span>x[, <span class="dv">2</span>], <span class="at">Grupo =</span> grupo)</span>
+<span id="cb20-366"><a href="#cb20-366" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(vista, <span class="fu">aes</span>(CP1, CP2, <span class="at">color =</span> Grupo, <span class="at">shape =</span> Grupo)) <span class="sc">+</span></span>
+<span id="cb20-367"><a href="#cb20-367" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.4</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb20-368"><a href="#cb20-368" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> paleta) <span class="sc">+</span></span>
+<span id="cb20-369"><a href="#cb20-369" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_equal</span>() <span class="sc">+</span></span>
+<span id="cb20-370"><a href="#cb20-370" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">paste0</span>(<span class="st">&quot;CP1 (&quot;</span>, <span class="fu">numero</span>(<span class="dv">100</span> <span class="sc">*</span> varianza_pca[<span class="dv">1</span>]), <span class="st">&quot; %)&quot;</span>),</span>
+<span id="cb20-371"><a href="#cb20-371" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="fu">paste0</span>(<span class="st">&quot;CP2 (&quot;</span>, <span class="fu">numero</span>(<span class="dv">100</span> <span class="sc">*</span> varianza_pca[<span class="dv">2</span>]), <span class="st">&quot; %)&quot;</span>))</span>
+<span id="cb20-372"><a href="#cb20-372" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-373"><a href="#cb20-373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-374"><a href="#cb20-374" aria-hidden="true" tabindex="-1"></a>Lectura del gráfico. Cada punto es un registro y su color indica el grupo. La cercanía describe posiciones similares en estas dos componentes. El plano omite <span class="in">`r porcentaje(1 - sum(varianza_pca[1:2]))`</span> de la variación, por lo que no muestra todas las distancias utilizadas en los métodos. El solapamiento visible es compatible con la separación débil indicada por la silueta.</span>
 <span id="cb20-375"><a href="#cb20-375" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-376"><a href="#cb20-376" aria-hidden="true" tabindex="-1"></a>**Lectura del gráfico.** Cada punto es un registro y su color indica el grupo. La cercanía describe posiciones similares en estas dos componentes. El plano omite <span class="in">`r porcentaje(1 - sum(varianza_pca[1:2]))`</span> de la variación, por lo que no muestra todas las distancias utilizadas en los métodos. El solapamiento visible es compatible con la separación débil indicada por la silueta.</span>
+<span id="cb20-376"><a href="#cb20-376" aria-hidden="true" tabindex="-1"></a><span class="fu">## 8. Conclusiones</span></span>
 <span id="cb20-377"><a href="#cb20-377" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-378"><a href="#cb20-378" aria-hidden="true" tabindex="-1"></a><span class="fu">## 8. Conclusiones</span></span>
+<span id="cb20-378"><a href="#cb20-378" aria-hidden="true" tabindex="-1"></a>Se aplicaron los métodos de agrupamiento a 259 registros de la base del grupo, utilizando edad, presión diastólica, número registrado de comorbilidades y urea. La selección evitó utilizar el identificador constante, las categorías caso/control, las complicaciones y otras variables con problemas de calidad pendientes de verificación.</span>
 <span id="cb20-379"><a href="#cb20-379" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-380"><a href="#cb20-380" aria-hidden="true" tabindex="-1"></a>Se aplicaron los métodos de la clase a 259 registros de la base del grupo, utilizando edad, presión diastólica, número registrado de comorbilidades y urea. La selección evitó utilizar el identificador constante, las categorías caso/control, las complicaciones y otras variables con problemas de calidad pendientes de verificación.</span>
+<span id="cb20-380"><a href="#cb20-380" aria-hidden="true" tabindex="-1"></a>La solución de cuatro grupos presentó la mayor silueta media entre las alternativas evaluadas, pero la ventaja frente a dos grupos fue pequeña y el codo no resultó inequívoco. K-means produjo grupos de 62, 80, 101 y 16 registros, con diferencias en edad, presión diastólica, conteo de comorbilidades y urea.</span>
 <span id="cb20-381"><a href="#cb20-381" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-382"><a href="#cb20-382" aria-hidden="true" tabindex="-1"></a>La solución de cuatro grupos presentó la mayor silueta media entre las alternativas evaluadas, pero la ventaja frente a dos grupos fue pequeña y el codo no resultó inequívoco. K-means produjo grupos de 62, 80, 101 y 16 registros, con diferencias en edad, presión diastólica, conteo de comorbilidades y urea.</span>
+<span id="cb20-382"><a href="#cb20-382" aria-hidden="true" tabindex="-1"></a>Ward.D2 produjo una partición diferente e identificó una observación aislada. Esto, junto con los valores extremos y la baja silueta, muestra que los agrupamientos deben interpretarse con cautela. El plano PCA resumió el <span class="in">`r porcentaje(sum(varianza_pca[1:2]))`</span> de la variación.</span>
 <span id="cb20-383"><a href="#cb20-383" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-384"><a href="#cb20-384" aria-hidden="true" tabindex="-1"></a>Ward.D2 produjo una partición diferente e identificó una observación aislada. Esto, junto con los valores extremos y la baja silueta, muestra que los agrupamientos deben interpretarse con cautela. El plano PCA resumió el <span class="in">`r porcentaje(sum(varianza_pca[1:2]))`</span> de la variación.</span>
+<span id="cb20-384"><a href="#cb20-384" aria-hidden="true" tabindex="-1"></a>Los resultados describen patrones de esta muestra y de las variables elegidas. No establecen pronósticos, tipos clínicos ni prevalencia poblacional, y requieren verificar las inconsistencias de registro antes de cualquier uso clínico.</span>
 <span id="cb20-385"><a href="#cb20-385" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-386"><a href="#cb20-386" aria-hidden="true" tabindex="-1"></a>Los resultados describen patrones de esta muestra y de las variables elegidas. No establecen pronósticos, tipos clínicos ni prevalencia poblacional, y requieren verificar las inconsistencias de registro antes de cualquier uso clínico.</span>
+<span id="cb20-386"><a href="#cb20-386" aria-hidden="true" tabindex="-1"></a><span class="fu">## 9. Fuentes</span></span>
 <span id="cb20-387"><a href="#cb20-387" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-388"><a href="#cb20-388" aria-hidden="true" tabindex="-1"></a><span class="fu">## 9. Fuentes</span></span>
-<span id="cb20-389"><a href="#cb20-389" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-390"><a href="#cb20-390" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**complicaciones_pie_diab.csv**, base asignada al grupo 05 y conservada sin modificar valores.</span>
-<span id="cb20-391"><a href="#cb20-391" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Grabación del sábado 21 de noviembre de 2026</span><span class="co">](https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2)</span>. Indicación sobre revisar y utilizar la base asignada: aproximadamente 00<span class="sc">:41:</span>09.</span>
-<span id="cb20-392"><a href="#cb20-392" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Guía de la semana 13: métodos de agrupamiento</span><span class="co">](https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/13_ml_pca_kmeans.qmd)</span>.</span>
+<span id="cb20-388"><a href="#cb20-388" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>complicaciones_pie_diab.csv, base asignada al grupo 05 y conservada sin modificar valores.</span>
+<span id="cb20-389"><a href="#cb20-389" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Grabación del sábado 21 de noviembre de 2026</span><span class="co">](https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2)</span>.</span>
+<span id="cb20-390"><a href="#cb20-390" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Guía de la semana 13: métodos de agrupamiento</span><span class="co">](https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/13_ml_pca_kmeans.qmd)</span>.</span>
 </code></pre></div><button title="Copiar al portapapeles" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
