@@ -1,13 +1,5 @@
 # GRUPO 05 PC_4_3_Pie_diabetico
 
-**Curso:** Sistematización y métodos estadísticos  
-**Docente:** Dr. Castro López, Segundo Vicente  
-**Sección:** Sábado  
-
-## Integrantes
-
-
-2. Humpiri Calla Marycielo Nelly
 3. Tambraico Castro Hugo
 4. Calderon Chancas Erika Milagros
 
