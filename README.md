@@ -6,11 +6,11 @@
 
 ## Integrantes
 
-1. Usuriaga Felix Karla Isabel
+
 2. Humpiri Calla Marycielo Nelly
 3. Tambraico Castro Hugo
 4. Calderon Chancas Erika Milagros
-5. Zurita Martinez Lexmy Giovana
+
 
 ## 1. Objetivo
 
